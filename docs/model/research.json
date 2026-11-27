@@ -1,0 +1,248 @@
+{
+  "verified_at": "2026-11-27",
+  "scope": "Eight verified IEEE journal/conference papers, ordered by conference/publication date newest first. IEEE indexing can occur in a later year than the conference.",
+  "evidence_note": "All titles/authors/DOIs were verified against publisher-deposited Crossref metadata. Findings use primary publisher records or author/institution/conference sources. Four conference papers were reviewed at abstract level only. Limitations distinguish author statements from our assessment. Reported paper metrics are not LinkLens results and are not comparable without matching data and splits.",
+  "papers": [
+    {
+      "id": 1,
+      "title": "Phishguard AI: Real-Time Phishing URL Detection using Explainable AI and Community Threat Intelligence",
+      "authors": [
+        "B. Kowshik Shrinivas",
+        "S. Karthick Rajalingam",
+        "K. N. M. Muthukaruppan",
+        "R. Kingsy Grace"
+      ],
+      "year": 2026,
+      "date": "2026-08-06",
+      "venue": "2026 9th International Conference on Circuit, Power & Computing Technologies (ICCPCT)",
+      "doi": "10.1109/ICCPCT70290.2026.11654813",
+      "url": "https://ieeexplore.ieee.org/document/11654813",
+      "method": "Tuned XGBoost with lexical/structural URL features, explanations and community feedback.",
+      "finding": "Publisher abstract reports 94.0% accuracy and 94.01% F1 on PhiUSIIL (235,795 records). These are the paper's results, not LinkLens results.",
+      "limitations": "The abstract does not establish performance on a separate future dataset; the split and explanation details require full-text inspection.",
+      "limitation_basis": "Our assessment of abstract evidence; not an author-stated limitation.",
+      "evidence_status": "IEEE indexed abstract read; publisher-deposited Crossref metadata verified; full paper not inspected.",
+      "source_urls": [
+        "https://ieeexplore.ieee.org/abstract/document/11654813/",
+        "https://api.crossref.org/works/10.1109/ICCPCT70290.2026.11654813"
+      ],
+      "ieee_citation": "B. Kowshik Shrinivas, S. Karthick Rajalingam, K. N. M. Muthukaruppan, and R. Kingsy Grace, \"Phishguard AI: Real-Time Phishing URL Detection using Explainable AI and Community Threat Intelligence,\" in Proc. ICCPCT, 2026, pp. 1135-1140, doi: 10.1109/ICCPCT70290.2026.11654813."
+    },
+    {
+      "id": 2,
+      "title": "Phishing URL Detection Using NLP and Weighted Ensemble Model",
+      "authors": [
+        "Shikhar Bansal",
+        "Abhinav Kumar",
+        "Nidhi Mishra"
+      ],
+      "year": 2025,
+      "date": "2025-10-10",
+      "venue": "2025 2nd Asian Conference on Intelligent Technologies (ACOIT)",
+      "doi": "10.1109/ACOIT66109.2025.11436633",
+      "url": "https://ieeexplore.ieee.org/document/11436633",
+      "method": "NLP-derived indicators and more than 80 lexical/content features; seven classifiers and a weighted ensemble; includes cross-dataset evaluation.",
+      "finding": "Abstract reports Random Forest accuracy of 97.01% and ensemble accuracy of 96.81%.",
+      "limitations": "Content features expand acquisition cost beyond URL text alone. Detailed latency and validation protocol cannot be checked from the abstract.",
+      "limitation_basis": "Our scope/cost assessment, not a claimed author admission.",
+      "evidence_status": "IEEE indexed abstract read; publisher-deposited Crossref metadata verified; full paper not inspected.",
+      "source_urls": [
+        "https://ieeexplore.ieee.org/abstract/document/11436633",
+        "https://api.crossref.org/works/10.1109/ACOIT66109.2025.11436633"
+      ],
+      "ieee_citation": "S. Bansal, A. Kumar, and N. Mishra, \"Phishing URL Detection Using NLP and Weighted Ensemble Model,\" in Proc. ACOIT, 2025, pp. 1-6, doi: 10.1109/ACOIT66109.2025.11436633."
+    },
+    {
+      "id": 3,
+      "title": "Enhancing Generalization in Phishing URL Detection via a Fine-Tuned BERT-Based Multimodal Approach",
+      "authors": [
+        "Yi Wei",
+        "Masaya Nakayama",
+        "Yuji Sekiya"
+      ],
+      "year": 2025,
+      "date": "2025-07-23",
+      "venue": "IEEE Access, vol. 13",
+      "doi": "10.1109/ACCESS.2025.3591843",
+      "url": "https://ieeexplore.ieee.org/document/11091290",
+      "method": "Fine-tuned BERT plus external WHOIS/DNS features; cross-dataset tests and PhishMail evaluation.",
+      "finding": "Reports cross-dataset phishing recall increasing from 91.56% to 94.58% after adding external features. Identifies PhiUSIIL index-page bias.",
+      "limitations": "Authors acknowledge temporal mismatch between collected phishing URLs and benign URLs taken from other sources. External features also require live lookups.",
+      "limitation_basis": "Temporal mismatch is author-stated; external-lookup cost is our deployment assessment.",
+      "evidence_status": "Indexed IEEE full-text sections read (dataset, method, results, discussion); publisher-deposited Crossref metadata verified.",
+      "source_urls": [
+        "https://xplorestaging.ieee.org/document/11091290/",
+        "https://www.sekiya-lab.info//publications/",
+        "https://api.crossref.org/works/10.1109/ACCESS.2025.3591843"
+      ],
+      "ieee_citation": "Y. Wei, M. Nakayama, and Y. Sekiya, \"Enhancing Generalization in Phishing URL Detection via a Fine-Tuned BERT-Based Multimodal Approach,\" IEEE Access, vol. 13, pp. 131197-131216, 2025, doi: 10.1109/ACCESS.2025.3591843."
+    },
+    {
+      "id": 4,
+      "title": "Optimizing Phishing URL Detection: A Comparative Analysis of Feature Counts and Training Times",
+      "authors": [
+        "Moayyad Alajlouni",
+        "Yahya Tashtoush",
+        "Saud Alhajaj Al. Dossari",
+        "Omar Darwish"
+      ],
+      "year": 2024,
+      "date": "2024-09-24",
+      "venue": "2024 International Conference on Intelligent Computing, Communication, Networking and Services (ICCNS)",
+      "doi": "10.1109/ICCNS62192.2024.10776210",
+      "url": "https://ieeexplore.ieee.org/document/10776210",
+      "method": "Hexadecimal URL n-gram statistics; SHAP/LIME explanations; compares 4, 7, 10, 13, 15 and 41 features on 11,430 URLs.",
+      "finding": "Reports faster training with feature reduction. Table IV gives XGBoost accuracy of 88.15% for 41 features with 8-grams.",
+      "limitations": "Authors identify additional datasets and feature analyses as future work to validate robustness and generalisation.",
+      "limitation_basis": "Author-stated future-work need, Section IX.",
+      "evidence_status": "Full conference-hosted PDF inspected, including method, Tables IV/V and future work; Crossref metadata verified.",
+      "source_urls": [
+        "https://iccns-conference.org/2024/papers/779.pdf",
+        "https://ieeexplore.ieee.org/document/10776210/",
+        "https://api.crossref.org/works/10.1109/ICCNS62192.2024.10776210"
+      ],
+      "ieee_citation": "M. Alajlouni, Y. Tashtoush, S. A. Al. Dossari, and O. Darwish, \"Optimizing Phishing URL Detection: A Comparative Analysis of Feature Counts and Training Times,\" in Proc. ICCNS, 2024, pp. 1-7, doi: 10.1109/ICCNS62192.2024.10776210."
+    },
+    {
+      "id": 5,
+      "title": "Enhancing Online Safety: Phishing URL Detection Using Machine Learning and Explainable AI",
+      "authors": [
+        "Bhupathi Vishva Pavani",
+        "Desham Mahitha",
+        "B. Uma Maheswari"
+      ],
+      "year": 2024,
+      "date": "2024-06-24",
+      "venue": "2024 15th International Conference on Computing Communication and Networking Technologies (ICCCNT)",
+      "doi": "10.1109/ICCCNT61001.2024.10723976",
+      "url": "https://ieeexplore.ieee.org/document/10723976",
+      "method": "Ten ML classifiers compared; SHAP and LIME used to explain Random Forest predictions.",
+      "finding": "The publisher abstract reports Random Forest as best among the tested models, with 98.55% accuracy.",
+      "limitations": "The abstract does not establish temporal/domain-separated validation or performance on new phishing campaigns.",
+      "limitation_basis": "Our assessment of available abstract evidence; do not assert the full paper omitted these tests.",
+      "evidence_status": "IEEE indexed abstract and author-university publication record read; Crossref metadata verified; full paper not inspected.",
+      "source_urls": [
+        "https://doi.org/10.1109/ICCCNT61001.2024.10723976",
+        "https://www.amrita.edu/publication/enhancing-online-safety-phishing-url-detection-using-machine-learning-and-explainable-ai/",
+        "https://api.crossref.org/works/10.1109/ICCCNT61001.2024.10723976"
+      ],
+      "ieee_citation": "B. V. Pavani, D. Mahitha, and B. Uma Maheswari, \"Enhancing Online Safety: Phishing URL Detection Using Machine Learning and Explainable AI,\" in Proc. ICCCNT, 2024, pp. 1-6, doi: 10.1109/ICCCNT61001.2024.10723976."
+    },
+    {
+      "id": 6,
+      "title": "Phishing URL Detection Using Machine Learning and Deep Learning",
+      "authors": [
+        "Rawshon Ferdaws",
+        "Nahid Ebrahimi Majd"
+      ],
+      "year": 2024,
+      "date": "2024-05-29",
+      "venue": "2024 IEEE World AI IoT Congress (AIIoT)",
+      "doi": "10.1109/AIIoT61789.2024.10579005",
+      "url": "https://ieeexplore.ieee.org/document/10579005",
+      "method": "Engineered URL features for ML compared with CNN/LSTM models operating on URL sequences.",
+      "finding": "Abstract reports ML accuracy/F1 of 89.54%/92.8%, versus 98.1%/98.7% for the best deep model.",
+      "limitations": "These results do not establish a latency/accuracy advantage for a small browser-deployed model; different test datasets prevent direct comparison to LinkLens.",
+      "limitation_basis": "Our deployment and comparability assessment based on abstract evidence.",
+      "evidence_status": "IEEE indexed abstract and author announcement read; Crossref metadata verified; full paper not inspected.",
+      "source_urls": [
+        "https://doi.org/10.1109/AIIoT61789.2024.10579005",
+        "https://api.crossref.org/works/10.1109/AIIoT61789.2024.10579005"
+      ],
+      "ieee_citation": "R. Ferdaws and N. E. Majd, \"Phishing URL Detection Using Machine Learning and Deep Learning,\" in Proc. IEEE AIIoT, 2024, pp. 485-490, doi: 10.1109/AIIoT61789.2024.10579005."
+    },
+    {
+      "id": 7,
+      "title": "Sufficiency of Ensemble Machine Learning Methods for Phishing Websites Detection",
+      "authors": [
+        "Yi Wei",
+        "Yuji Sekiya"
+      ],
+      "year": 2022,
+      "date": "2022-11-24",
+      "venue": "IEEE Access, vol. 10",
+      "doi": "10.1109/ACCESS.2022.3224781",
+      "url": "https://ieeexplore.ieee.org/document/9963966",
+      "method": "Compares traditional ML, ensemble and deep models; examines automatic feature reduction and computation costs.",
+      "finding": "Reports 97.01% Random Forest accuracy in one experiment and an 87.6% feature-count reduction with a 0.1% accuracy deterioration.",
+      "limitations": "Authors call for tests on more datasets, evolving phishing patterns and real browser deployment.",
+      "limitation_basis": "Author-stated future work in the discussion/conclusion.",
+      "evidence_status": "IEEE PDF abstract and indexed full-text methods/discussion read; Crossref metadata verified.",
+      "source_urls": [
+        "https://ieeexplore.ieee.org/stampPDF/getPDF.jsp?arnumber=9963966",
+        "https://xplorestaging.ieee.org/document/9963966",
+        "https://api.crossref.org/works/10.1109/ACCESS.2022.3224781"
+      ],
+      "ieee_citation": "Y. Wei and Y. Sekiya, \"Sufficiency of Ensemble Machine Learning Methods for Phishing Websites Detection,\" IEEE Access, vol. 10, pp. 124103-124113, 2022, doi: 10.1109/ACCESS.2022.3224781."
+    },
+    {
+      "id": 8,
+      "title": "Detecting Malicious URLs Using Machine Learning Techniques: Review and Research Directions",
+      "authors": [
+        "Malak Aljabri",
+        "Hanan S. Altamimi",
+        "Shahd A. Albelali",
+        "Maimunah Al-Harbi",
+        "Haya T. Alhuraib",
+        "Najd K. Alotaibi",
+        "Amal A. Alahmadi",
+        "Fahd Alhaidari",
+        "Rami Mustafa A. Mohammad",
+        "Khaled Salah"
+      ],
+      "year": 2022,
+      "date": "2022-11-14",
+      "venue": "IEEE Access, vol. 10",
+      "doi": "10.1109/ACCESS.2022.3222307",
+      "url": "https://ieeexplore.ieee.org/document/9950508",
+      "method": "Survey of ML-based malicious-URL detection, feature types, datasets and open research directions.",
+      "finding": "Synthesises detection approaches and challenges; highlights limited Arabic malicious-website research. No single new classifier score.",
+      "limitations": "A survey provides background and challenges rather than a reproducible baseline experiment for this prototype.",
+      "limitation_basis": "Our assessment of the paper's role, not a defect claimed by the authors.",
+      "evidence_status": "IEEE PDF abstract/introduction and author-university record read; Crossref metadata verified; not a complete systematic re-analysis.",
+      "source_urls": [
+        "https://ieeexplore.ieee.org/stampPDF/getPDF.jsp?arnumber=9950508",
+        "https://iau.sa.elsevierpure.com/en/publications/detecting-malicious-urls-using-machine-learning-techniques-review/",
+        "https://api.crossref.org/works/10.1109/ACCESS.2022.3222307"
+      ],
+      "ieee_citation": "M. Aljabri et al., \"Detecting Malicious URLs Using Machine Learning Techniques: Review and Research Directions,\" IEEE Access, vol. 10, pp. 121395-121417, 2022, doi: 10.1109/ACCESS.2022.3222307."
+    }
+  ],
+  "dataset": {
+    "name": "PhiUSIIL Phishing URL (Website)",
+    "authors": [
+      "Arvind Prasad",
+      "Shalini Chandra"
+    ],
+    "year": 2024,
+    "url": "https://archive.ics.uci.edu/dataset/967/phiusiil+phishing+url+dataset",
+    "doi": "10.1016/j.cose.2023.103545",
+    "records": 235795,
+    "legitimate": 134850,
+    "phishing": 100945,
+    "original_features": 54,
+    "labels": {
+      "1": "legitimate",
+      "0": "phishing"
+    },
+    "license": "CC BY 4.0",
+    "provenance": "UCI donated 3 March 2024. Original source paper appears in Computers & Security, not IEEE; it is an additional dataset reference, not one of the eight IEEE papers.",
+    "implementation": "Use raw URL and label, recomputing only URL-derived features available during inference. Exclude HTML, traffic, WHOIS, title-match and dataset-derived probability features unless reproducible without leakage.",
+    "caveats": [
+      "Wei et al. 2025 identify benign index-page bias in PhiUSIIL; high in-dataset accuracy may exploit dataset artefacts.",
+      "Domain-separated test sets reduce repeated-domain leakage but do not eliminate collection/source bias.",
+      "A second dataset, temporal data and representative benign deep links are needed before real-world claims."
+    ]
+  },
+  "proposed_gap": {
+    "question": "How does reducing a URL-only feature set change phishing recall, false alarms and processing cost under domain-separated evaluation?",
+    "status": "Proposed empirical question. Feature reduction, ML explanation and phishing dashboards already exist; novelty has not been established.",
+    "contribution": "A reproducible comparison of compact LR/RF models, documented leakage controls and a clear local-inference interface. A publication contribution would require broader experiments and a demonstrated result.",
+    "evaluation": [
+      "Deduplicate URLs and keep registered domains separated across train/validation/test.",
+      "Fit preprocessing and feature selection on training data only; tune thresholds on validation data.",
+      "Report phishing precision/recall/F1, false-positive rate, confusion matrix, feature count, model size and inference latency.",
+      "Report dataset bias and failed examples; assess separate-source or temporally newer URLs when feasible."
+    ]
+  }
+}

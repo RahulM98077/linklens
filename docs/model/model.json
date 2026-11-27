@@ -1,0 +1,99 @@
+{
+  "schema_version": 1,
+  "model_name": "Logistic Regression",
+  "model_id": "linklens-lr10-phiusiil-v1",
+  "feature_count": 10,
+  "deployment_reason": "Reduced features avoid direct URL, path and query lengths and path depth after exploratory sensitivity probes exposed shortcuts in the full model.",
+  "features": [
+    {
+      "name": "hostname_length",
+      "label": "Hostname length"
+    },
+    {
+      "name": "hostname_dots",
+      "label": "Dots in hostname"
+    },
+    {
+      "name": "hostname_hyphens",
+      "label": "Hyphens in hostname"
+    },
+    {
+      "name": "hostname_digit_ratio",
+      "label": "Digit share in hostname"
+    },
+    {
+      "name": "percent_count",
+      "label": "Percent-encoded markers"
+    },
+    {
+      "name": "uses_https",
+      "label": "HTTPS scheme"
+    },
+    {
+      "name": "sensitive_terms",
+      "label": "Account-related terms"
+    },
+    {
+      "name": "ip_hostname",
+      "label": "IP address hostname"
+    },
+    {
+      "name": "punycode_hostname",
+      "label": "Punycode hostname"
+    },
+    {
+      "name": "query_parameters",
+      "label": "Query parameters"
+    }
+  ],
+  "mean": [
+    21.38819681968197,
+    2.1567716771677166,
+    0.2766096609660966,
+    0.03241178109272494,
+    0.02388838883888389,
+    0.7846324632463246,
+    0.04191419141914191,
+    0.0020882088208820882,
+    0.000636063606360636,
+    0.05922592259225923
+  ],
+  "scale": [
+    9.02584926166725,
+    0.5956950429804146,
+    0.7148677152709425,
+    0.09195233784781129,
+    0.9108865864535746,
+    0.4110770741187254,
+    0.2721852029705063,
+    0.04564918624466339,
+    0.025212279338603556,
+    0.55330575235597
+  ],
+  "coefficients": [
+    0.9751182570508571,
+    -1.2069723239512644,
+    0.710706648536365,
+    2.2350525908516463,
+    3.9480301949980996,
+    -5.580878767011844,
+    0.8613336858358112,
+    -0.06727581809221705,
+    0.12435591521594927,
+    4.239642534873875
+  ],
+  "intercept": 2.562856032666834,
+  "positive_class": "phishing",
+  "threshold": 0.5,
+  "risk_thresholds": {
+    "low": 0.25,
+    "high": 0.75
+  },
+  "risk_threshold_note": "Display bands are illustrative; binary benchmark uses 0.5. Scores are not calibrated probabilities of real-world harm.",
+  "dataset": "UCI PhiUSIIL",
+  "training_rows": 166650,
+  "test_rows": 34047,
+  "explanation": "Exact additive standardized-feature contributions to model log-odds, relative to training-feature means. Positive increases phishing score; not causal evidence.",
+  "scope": "ASCII HTTP(S) URLs with public-style hostnames or dotted IPv4; no credentials, IPv6, network visits, DNS, page content or reputation feeds.",
+  "version_date": "2026-11-27"
+}

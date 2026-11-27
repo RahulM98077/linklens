@@ -1,0 +1,31 @@
+import assert from 'node:assert/strict';
+import {readFile} from 'node:fs/promises';
+import {normalizeUrl,extractFeatures,analyzeUrl,loadModel} from '../docs/engine.js';
+const model=JSON.parse(await readFile(new URL('../docs/model/model.json',import.meta.url),'utf8'));
+const fixtures=JSON.parse(await readFile(new URL('./model_fixtures.json',import.meta.url),'utf8'));
+for (const fixture of fixtures) {
+  const {url,values}=extractFeatures(fixture.input);
+  assert.equal(url.normalizedUrl,fixture.normalizedUrl);
+  assert.deepEqual(values,fixture.features);
+  const result=analyzeUrl(fixture.input,model);
+  assert.ok(Math.abs(result.probability-fixture.probability)<1e-12,'Python/JS prediction parity');
+  assert.ok(Math.abs(result.features.reduce((s,f)=>s+f.contribution,result.intercept)-result.logOdds)<1e-12,'additive explanation');
+  assert.ok(result.probability>=0&&result.probability<=1);
+}
+const invalidInputs=['',null,'javascript:alert(1)','data:text/html,evil','ftp://example.com','https://user:password@example.com','https://example.com:99999','https://256.1.1.1','https://127.000.0.1','https://[::1]','https://exa mple.com','https://example.com\\evil','https://example..com','https://-bad.example','https://x','https://example.com/'+ 'x'.repeat(8192),'https://bücher.de/','https://example.com/😀'];
+for(const input of invalidInputs) assert.throws(()=>normalizeUrl(input),String(input));
+assert.equal(normalizeUrl('example.com:8080').normalizedUrl,'https://example.com:8080/');
+assert.equal(analyzeUrl('https://example.com/path',model).warnings.some(w=>w.includes('dataset bias')),true);
+assert.equal(analyzeUrl('https://example.com/path',model).probability,analyzeUrl('https://example.com/',model).probability);
+assert.equal(analyzeUrl('https://example.com',model).warnings.some(w=>w.includes('demonstration')),true);
+assert.equal(analyzeUrl('https://xn--bcher-kva.example/',model).warnings.some(w=>w.includes('punycode')),true);
+let fetchCalls=0;
+globalThis.fetch=async()=>{fetchCalls++;return {ok:true,json:async()=>model}};
+assert.deepEqual(await loadModel(),model);
+analyzeUrl('https://example.com',model);
+assert.equal(fetchCalls,1,'Inference must never fetch submitted URLs');
+globalThis.fetch=async()=>({ok:true,json:async()=>({...model,scale:[0]})});
+await assert.rejects(loadModel());
+globalThis.fetch=async()=>({ok:false});
+await assert.rejects(loadModel());
+console.log(`Passed ${fixtures.length} Python/JS parity cases, explanation equality, ${invalidInputs.length} invalid inputs, IDN/punycode warnings, model-load failures, and no-network inference.`);

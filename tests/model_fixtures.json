@@ -1,0 +1,233 @@
+[
+  {
+    "input": "example.com",
+    "normalizedUrl": "https://example.com/",
+    "features": [
+      20,
+      11,
+      1,
+      0,
+      0.0,
+      1,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0
+    ],
+    "probability": 0.2906163273978399
+  },
+  {
+    "input": "HTTPS://EXAMPLE.COM:443",
+    "normalizedUrl": "https://example.com/",
+    "features": [
+      20,
+      11,
+      1,
+      0,
+      0.0,
+      1,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0
+    ],
+    "probability": 0.2906163273978399
+  },
+  {
+    "input": "https://example.com/hello%20world?q=a&b=2#section",
+    "normalizedUrl": "https://example.com/hello%20world?q=a&b=2#section",
+    "features": [
+      49,
+      11,
+      1,
+      0,
+      0.0,
+      14,
+      7,
+      1,
+      1,
+      1,
+      0,
+      0,
+      0,
+      2
+    ],
+    "probability": 0.9999999929246746
+  },
+  {
+    "input": "http://192.0.2.1:8080/login",
+    "normalizedUrl": "http://192.0.2.1:8080/login",
+    "features": [
+      27,
+      9,
+      3,
+      0,
+      0.6666666666666666,
+      6,
+      0,
+      0,
+      1,
+      0,
+      1,
+      1,
+      0,
+      0
+    ],
+    "probability": 0.9999999999962552
+  },
+  {
+    "input": "https://xn--bcher-kva.example/",
+    "normalizedUrl": "https://xn--bcher-kva.example/",
+    "features": [
+      30,
+      21,
+      1,
+      3,
+      0.0,
+      1,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      1,
+      0
+    ],
+    "probability": 0.9996974199499015
+  },
+  {
+    "input": "https://a-b12.example.co.uk/verify/account?x=1",
+    "normalizedUrl": "https://a-b12.example.co.uk/verify/account?x=1",
+    "features": [
+      46,
+      19,
+      3,
+      1,
+      0.10526315789473684,
+      15,
+      3,
+      0,
+      2,
+      1,
+      2,
+      0,
+      0,
+      1
+    ],
+    "probability": 0.9999985784579513
+  },
+  {
+    "input": "https://example.com.",
+    "normalizedUrl": "https://example.com/",
+    "features": [
+      20,
+      11,
+      1,
+      0,
+      0.0,
+      1,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0
+    ],
+    "probability": 0.2906163273978399
+  },
+  {
+    "input": "https://example.com:80/",
+    "normalizedUrl": "https://example.com:80/",
+    "features": [
+      23,
+      11,
+      1,
+      0,
+      0.0,
+      1,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0
+    ],
+    "probability": 0.2906163273978399
+  },
+  {
+    "input": "https://EXAMPLE.COM/a//b/",
+    "normalizedUrl": "https://example.com/a//b/",
+    "features": [
+      25,
+      11,
+      1,
+      0,
+      0.0,
+      6,
+      0,
+      0,
+      2,
+      1,
+      0,
+      0,
+      0,
+      0
+    ],
+    "probability": 0.2906163273978399
+  },
+  {
+    "input": "https://example.com/path?",
+    "normalizedUrl": "https://example.com/path?",
+    "features": [
+      25,
+      11,
+      1,
+      0,
+      0.0,
+      5,
+      0,
+      0,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0
+    ],
+    "probability": 0.2906163273978399
+  },
+  {
+    "input": "https://example.com/path#",
+    "normalizedUrl": "https://example.com/path#",
+    "features": [
+      25,
+      11,
+      1,
+      0,
+      0.0,
+      5,
+      0,
+      0,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0
+    ],
+    "probability": 0.2906163273978399
+  }
+]

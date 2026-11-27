@@ -1,0 +1,334 @@
+{
+  "generated_utc": "2026-11-27T17:07:57.055692+00:00",
+  "dataset": {
+    "name": "PhiUSIIL Phishing URL (Website)",
+    "source": "https://archive.ics.uci.edu/dataset/967/phiusiil+phishing+url+dataset",
+    "download": "https://archive.ics.uci.edu/static/public/967/phiusiil%2Bphishing%2Burl%2Bdataset.zip",
+    "authors": "Arvind Prasad and Shalini Chandra",
+    "license": "CC BY 4.0",
+    "csv_sha256": "a236549cd369cd80bd478ff8e1779cbf44c58d5c3f79f7a51a1adbed7d06d1c6",
+    "raw_rows": 235795,
+    "retained_rows": 234894,
+    "unsupported_or_invalid_rows": 12,
+    "duplicate_rows_removed": 888,
+    "conflicting_normalized_urls_removed": 1
+  },
+  "split": {
+    "method": "GroupShuffleSplit on registered domain using the tldextract bundled offline PSL, including private suffixes. 70/15/15 domain target; sample counts differ by group sizes.",
+    "seeds": [
+      42,
+      43
+    ],
+    "train": {
+      "rows": 166650,
+      "legitimate": 94236,
+      "phishing": 72414,
+      "registered_domains": 137230
+    },
+    "validation": {
+      "rows": 34197,
+      "legitimate": 20350,
+      "phishing": 13847,
+      "registered_domains": 29406
+    },
+    "test": {
+      "rows": 34047,
+      "legitimate": 20263,
+      "phishing": 13784,
+      "registered_domains": 29407
+    },
+    "domain_overlap": 0,
+    "preprocessing": "ASCII URL syntax validation, normalization and deduplication before splitting. StandardScaler fits training rows only. Raw URL and labels only; all features recomputed.",
+    "model_selection": "Fixed configurations and test threshold; no test-set parameter tuning. Reduced Logistic Regression deployed after exploratory, unlabelled path/scheme sensitivity probes exposed shortcuts in the full model. All three test results are exploratory comparisons, not a blind confirmatory evaluation. Validation set reported separately."
+  },
+  "positive_class": "phishing",
+  "confusion_matrix_order": "rows=true [legitimate, phishing], columns=predicted [legitimate, phishing]",
+  "binary_threshold": 0.5,
+  "models": [
+    {
+      "name": "Logistic Regression (14 features)",
+      "feature_count": 14,
+      "feature_names": [
+        "url_length",
+        "hostname_length",
+        "hostname_dots",
+        "hostname_hyphens",
+        "hostname_digit_ratio",
+        "path_length",
+        "query_length",
+        "percent_count",
+        "path_depth",
+        "uses_https",
+        "sensitive_terms",
+        "ip_hostname",
+        "punycode_hostname",
+        "query_parameters"
+      ],
+      "train_seconds": 0.05355258299096022,
+      "validation": {
+        "accuracy": 0.9530075737637804,
+        "precision": 0.9744186046511628,
+        "recall": 0.9077778580197877,
+        "f1": 0.9399184955322092,
+        "roc_auc": 0.9788940153084011,
+        "confusion_matrix": [
+          [
+            20020,
+            330
+          ],
+          [
+            1277,
+            12570
+          ]
+        ],
+        "false_positive_rate": 0.016216216216216217,
+        "false_negative_rate": 0.09222214198021232
+      },
+      "test": {
+        "accuracy": 0.9560313684025025,
+        "precision": 0.9720322704571648,
+        "recall": 0.9178032501450958,
+        "f1": 0.9441397067054741,
+        "roc_auc": 0.9812350176433527,
+        "confusion_matrix": [
+          [
+            19899,
+            364
+          ],
+          [
+            1133,
+            12651
+          ]
+        ],
+        "false_positive_rate": 0.017963776341114346,
+        "false_negative_rate": 0.08219674985490423
+      },
+      "batch_inference_ms_per_url": 2.7208501705899835e-05,
+      "latency_protocol": "Median of 5 predict_proba batches, up to 2000 held-out feature vectors, after one warmup; excludes parsing and UI; same host CPU."
+    },
+    {
+      "name": "Random Forest (14 features)",
+      "feature_count": 14,
+      "feature_names": [
+        "url_length",
+        "hostname_length",
+        "hostname_dots",
+        "hostname_hyphens",
+        "hostname_digit_ratio",
+        "path_length",
+        "query_length",
+        "percent_count",
+        "path_depth",
+        "uses_https",
+        "sensitive_terms",
+        "ip_hostname",
+        "punycode_hostname",
+        "query_parameters"
+      ],
+      "train_seconds": 0.5525832080020336,
+      "validation": {
+        "accuracy": 0.9678041933502939,
+        "precision": 0.9819996974739071,
+        "recall": 0.9376760309092222,
+        "f1": 0.9593261664634822,
+        "roc_auc": 0.9865426655540037,
+        "confusion_matrix": [
+          [
+            20112,
+            238
+          ],
+          [
+            863,
+            12984
+          ]
+        ],
+        "false_positive_rate": 0.011695331695331695,
+        "false_negative_rate": 0.06232396909077779
+      },
+      "test": {
+        "accuracy": 0.9698651863600317,
+        "precision": 0.9780425659472423,
+        "recall": 0.9468224027858386,
+        "f1": 0.962179298142141,
+        "roc_auc": 0.9885780444067077,
+        "confusion_matrix": [
+          [
+            19970,
+            293
+          ],
+          [
+            733,
+            13051
+          ]
+        ],
+        "false_positive_rate": 0.014459852933918965,
+        "false_negative_rate": 0.05317759721416135
+      },
+      "batch_inference_ms_per_url": 0.006197062502906192,
+      "latency_protocol": "Median of 5 predict_proba batches, up to 2000 held-out feature vectors, after one warmup; excludes parsing and UI; same host CPU."
+    },
+    {
+      "name": "Logistic Regression (10 features)",
+      "feature_count": 10,
+      "feature_names": [
+        "hostname_length",
+        "hostname_dots",
+        "hostname_hyphens",
+        "hostname_digit_ratio",
+        "percent_count",
+        "uses_https",
+        "sensitive_terms",
+        "ip_hostname",
+        "punycode_hostname",
+        "query_parameters"
+      ],
+      "train_seconds": 0.06801708300190512,
+      "validation": {
+        "accuracy": 0.9255490247682545,
+        "precision": 0.9577156743620899,
+        "recall": 0.8538311547627645,
+        "f1": 0.902794746487477,
+        "roc_auc": 0.9628240286216743,
+        "confusion_matrix": [
+          [
+            19828,
+            522
+          ],
+          [
+            2024,
+            11823
+          ]
+        ],
+        "false_positive_rate": 0.025651105651105652,
+        "false_negative_rate": 0.1461688452372355
+      },
+      "test": {
+        "accuracy": 0.923634975181367,
+        "precision": 0.9568627450980393,
+        "recall": 0.8496807893209518,
+        "f1": 0.9000922225637873,
+        "roc_auc": 0.9454486080588148,
+        "confusion_matrix": [
+          [
+            19735,
+            528
+          ],
+          [
+            2072,
+            11712
+          ]
+        ],
+        "false_positive_rate": 0.026057345901396634,
+        "false_negative_rate": 0.15031921067904816
+      },
+      "batch_inference_ms_per_url": 2.110449713654816e-05,
+      "latency_protocol": "Median of 5 predict_proba batches, up to 2000 held-out feature vectors, after one warmup; excludes parsing and UI; same host CPU."
+    }
+  ],
+  "deployed_model": "Logistic Regression (10 features)",
+  "feature_count": 10,
+  "extracted_feature_count": 14,
+  "features": [
+    {
+      "name": "hostname_length",
+      "label": "Hostname length"
+    },
+    {
+      "name": "hostname_dots",
+      "label": "Dots in hostname"
+    },
+    {
+      "name": "hostname_hyphens",
+      "label": "Hyphens in hostname"
+    },
+    {
+      "name": "hostname_digit_ratio",
+      "label": "Digit share in hostname"
+    },
+    {
+      "name": "percent_count",
+      "label": "Percent-encoded markers"
+    },
+    {
+      "name": "uses_https",
+      "label": "HTTPS scheme"
+    },
+    {
+      "name": "sensitive_terms",
+      "label": "Account-related terms"
+    },
+    {
+      "name": "ip_hostname",
+      "label": "IP address hostname"
+    },
+    {
+      "name": "punycode_hostname",
+      "label": "Punycode hostname"
+    },
+    {
+      "name": "query_parameters",
+      "label": "Query parameters"
+    }
+  ],
+  "stress_probes": [
+    {
+      "url": "https://example.com/",
+      "score": 0.2906163273978399,
+      "full_model_score": 0.024282627746125798
+    },
+    {
+      "url": "https://example.com/articles/2026/11/research-notes",
+      "score": 0.2906163273978399,
+      "full_model_score": 1.0
+    },
+    {
+      "url": "https://example.com/search?q=machine+learning&page=2",
+      "score": 0.9999994603693839,
+      "full_model_score": 0.999999873269931
+    },
+    {
+      "url": "http://example.com/",
+      "score": 0.9999968991833214,
+      "full_model_score": 0.9999615207286574
+    },
+    {
+      "url": "https://example.com/account/login",
+      "score": 0.9956647612927817,
+      "full_model_score": 0.9999999997203013
+    },
+    {
+      "url": "https://account-verify.example.test/login?confirm=1",
+      "score": 0.9999999981803962,
+      "full_model_score": 0.9999999999470259
+    }
+  ],
+  "stress_note": "Illustrative synthetic, unlabelled strings on reserved example domains. Shows path/scheme sensitivity, not detection accuracy.",
+  "limitations": [
+    "Single historical dataset; domain-disjoint holdout is not temporal or external validation.",
+    "PhiUSIIL includes collection bias, including benign root-page URLs versus phishing paths; lexical length/shape may exploit this.",
+    "A high offline score does not establish real-world safety. HTTPS and short URLs do not prove legitimacy.",
+    "Model scores are uncalibrated and display bands are illustrative. Low-score URLs can still be malicious.",
+    "ASCII-only parser excludes credentials, IPv6 and unsupported input; excluded row counts are reported.",
+    "Feature contributions explain the linear model, not why a website is genuinely malicious."
+  ],
+  "environment": {
+    "python": "3.12.14",
+    "sklearn": "1.5.2",
+    "numpy": "2.5.5",
+    "platform": "macOS-27.2.1-arm64-arm-64bit",
+    "machine": "arm64"
+  },
+  "hyperparameters": {
+    "logistic_regression": {
+      "C": 1.0,
+      "solver": "lbfgs",
+      "max_iter": 1500
+    },
+    "random_forest": {
+      "n_estimators": 100,
+      "max_depth": 14,
+      "min_samples_leaf": 10,
+      "random_state": 42
+    }
+  }
+}

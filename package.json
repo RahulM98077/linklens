@@ -1,0 +1,10 @@
+{
+  "name": "linklens-mini-project",
+  "version": "1.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node tests/model.test.mjs && node tests/arena.test.mjs"
+  },
+  "description": "Browser-local phishing URL analysis and an educational URL-clue game."
+}
