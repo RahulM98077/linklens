@@ -1,19 +1,55 @@
 import assert from 'node:assert/strict';
-import {ROUNDS,createQuiz,answerQuiz,advanceQuiz} from '../docs/arena.js';
-let state=createQuiz();
-assert.equal(advanceQuiz(state),state,'cannot skip an unanswered round');
-assert.equal(answerQuiz(state,7),state,'reject invalid choices');
-for(const round of ROUNDS){
-  assert.ok(new URL(round.url).hostname.endsWith('.test'),'scenario remains fictional');
-  state=answerQuiz(state,round.answer);
-  const answered=state;
-  assert.equal(answerQuiz(state,round.answer),answered,'repeated click cannot earn extra XP');
-  state=advanceQuiz(state);
+import { CARDS } from '../docs/practice-deck.js';
+import { avatar } from '../docs/practice-art.js';
+import { makeSets, begin, answer, advance, missed, swipeDirection } from '../docs/practice.js';
+
+assert.equal(CARDS.length, 30);
+assert.equal(new Set(CARDS.map(c => c.id)).size, CARDS.length);
+assert.equal(new Set(CARDS.map(c => c.url)).size, CARDS.length);
+assert.equal(CARDS.filter(c => c.risky).length, 15);
+for (const card of CARDS) {
+  for (const field of ['sender', 'message', 'context', 'url', 'action', 'clue', 'why']) {
+    assert.ok(card[field].trim(), card.id + ' missing ' + field);
+  }
+  assert.match(card.url, /^[a-z.-]+\.test\/[a-z0-9-]+$/);
+  assert.match(avatar(card.type), /^<svg /);
+  if (!card.risky) {
+    assert.ok(card.context.includes(card.url.split('/')[0]), 'Missing independent evidence on ' + card.id);
+  }
 }
-assert.equal(state.xp,100);assert.equal(state.answers.length,5);assert.equal(state.complete,true);
-assert.equal(answerQuiz(state,0),state,'completed quiz cannot gain XP');
-let wrong=createQuiz();
-for(const round of ROUNDS){wrong=advanceQuiz(answerQuiz(wrong,1-round.answer));}
-assert.equal(wrong.xp,0);assert.equal(wrong.complete,true);
-const restarted=createQuiz();assert.equal(restarted.xp,0);assert.equal(restarted.answers.length,0);
-console.log('Arena tests passed: scoring, repeat-click guard, progression, fictional domains, restart.');
+
+for (const firstVisit of [true, false]) {
+  for (const random of [() => 0, () => 0.8, Math.random]) {
+    const sets = makeSets(CARDS, firstVisit, random);
+    assert.equal(sets.length, 6);
+    assert.equal(new Set(sets.flat()).size, CARDS.length, 'no repeats across six sets');
+    if (firstVisit) assert.deepEqual(sets[0].slice(0, 2), CARDS.slice(0, 2));
+    for (const set of sets) {
+      assert.equal(set.length, 5);
+      assert.ok([2,3].includes(set.filter(c => c.risky).length));
+      let state = begin(set);
+      assert.equal(advance(state), state, 'cannot skip');
+      assert.equal(answer(state, 'unknown'), state);
+      for (let i = 0; i < set.length; i++) {
+        const correct = i % 2 === 0;
+        state = answer(state, set[i].risky === correct ? 'risk' : 'expected');
+        assert.equal(state.answers[i].correct, correct);
+        assert.equal(answer(state, 'expected'), state, 'cannot answer twice');
+        state = advance(state);
+      }
+      assert.ok(state.complete);
+      assert.equal(advance(state), state);
+      assert.equal(answer(state, 'risk'), state);
+      assert.deepEqual(missed(state), [set[1], set[3]]);
+      let retry = begin(missed(state), true);
+      for (const card of retry.cards) retry = advance(answer(retry, card.risky ? 'risk' : 'expected'));
+      assert.ok(retry.complete);
+      assert.deepEqual(missed(retry), []);
+    }
+  }
+}
+assert.equal(swipeDirection(8,1,350),null);
+assert.equal(swipeDirection(120,170,350),null);
+assert.equal(swipeDirection(-100,8,350),'risk');
+assert.equal(swipeDirection(125,5,720),'expected');
+console.log('Passed: 30 fictional practice messages, balanced sets, grading, retries and swipe thresholds.');

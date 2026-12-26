@@ -29,7 +29,7 @@ Do not open `docs/index.html` directly: browser module and JSON loading require 
 - Browser-local scan history (optional), CSV export and JSON analysis export.
 - A research dashboard with measured metrics, split details, stress probes, limitations and eight verified IEEE references.
 - Responsive desktop/mobile layout and keyboard controls.
-- A Training Arena with five fictional URL-clue questions, explanations and learning XP. Quiz points are separate from the trained model's risk score.
+- A Training Arena with 30 fictional messages, read-aloud support and five-message practice sets.
 
 ## What the result means
 
@@ -56,7 +56,7 @@ See `ml/README.md`. It contains the official dataset download link, label mappin
 If Node.js is installed:
 
 ```bash
-node tests/model.test.mjs
+npm test
 ```
 
 The tests verify Python/JavaScript prediction parity, explanation sums, malformed input rejection, model loading and that inference never fetches the submitted URL.
@@ -77,9 +77,31 @@ The model uses recomputed URL-only features from this dataset. The eight-paper r
 
 ## Training Arena
 
-The interface includes five fictional URL-structure questions. Correct answers earn
-20 learning XP each. XP records quiz progress only; it is separate from the trained
-model's score and does not certify a website as safe or malicious.
+Open `#arena` for a short practice session designed for older adults. Each card
+pairs a fictional text with a situation the reader can check. Learners can
+swipe left for “Looks risky” and right for “Looks genuine”, use the matching
+buttons, or press the left and right arrow keys. No timer runs. A hint is
+available before each decision. Afterward, the card explains the clue and
+suggests a practical next step. The summary lets learners review the examples,
+repeat only missed messages, or try another set.
+
+- The 30 cards in `docs/practice-deck.js` are fictional and use inert `.test`
+  addresses. Each set includes both kinds of messages. All six sets can be
+  played before a card repeats. The first visit begins with a delivery fee
+  and a library reminder.
+- The answers are written for these situations. The scanner model does not
+  grade messages or open the addresses. Even a plausible text can be forged.
+- The text size preference and whether practice has started are saved locally
+  when storage is available. Answers stay in memory. No age or account is
+  requested. Read aloud uses the browser’s speech service and prefers a local
+  English voice when available. It reads only practice content.
+- The practice logic lives in `docs/practice.js`. Run `npm test` to check the
+  card set, grading, retries, repeat-answer protection and swipe thresholds,
+  alongside the existing scanner tests.
+
+The examples use consumer guidance from the [FTC on unexpected texts](https://consumer.ftc.gov/articles/how-recognize-and-report-spam-text-messages),
+the [Reserve Bank of India on KYC fraud](https://rbi.org.in/financialeducation/FLW2026/English/69656_RBI%20FLW%20KYC%20Fraud%20POSM_Leaflet%20A5.pdf)
+and [NPCI on payment fraud](https://www.npci.org.in/fraud-awareness).
 
 ## GitHub Pages
 

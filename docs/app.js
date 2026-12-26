@@ -1,5 +1,4 @@
 import {loadModel, analyzeUrl} from './engine.js';
-import {initArena} from './arena.js';
 
 const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
@@ -22,7 +21,33 @@ function exportCSV(rows, name) {const fields=['time','url','risk_label','phishin
 function persist() {try {localStorage.setItem(STORE,JSON.stringify(history));} catch {notify('Browser storage is unavailable; history is kept only for this session.');}renderHistory();}
 function remember(results) {if(!$('#remember-scans').checked)return;const additions=results.filter(r=>!r.error).map(r=>({normalizedUrl:r.normalizedUrl,hostname:r.hostname,probability:r.probability,riskLabel:r.riskLabel,modelName:r.modelName,modelId:r.modelId,time:new Date().toISOString(),id:crypto.randomUUID()}));history=[...additions.reverse(),...history].slice(0,100);persist();}
 
-function route() {const id=['scanner','arena','history','research','about'].includes(location.hash.slice(1))?location.hash.slice(1):'scanner';$$('.page').forEach(p=>{p.hidden=p.id!==id;p.classList.toggle('active',p.id===id);});$$('.nav-item').forEach(a=>{const active=a.hash===`#${id}`;a.classList.toggle('active',active);if(active)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});document.title=`LinkLens | ${ {scanner:'Scan console',arena:'Training arena',history:'Scan log',research:'Research lab',about:'Project guide'}[id]}`;}
+// Load practice independently so the scanner never depends on the practice deck.
+let practice;
+const menu = $('#arena-more');
+function setPracticeMenu(open) {
+  menu.setAttribute('aria-expanded', String(open));
+  $('#site-nav').classList.toggle('show-all', open);
+}
+menu.onclick = () => setPracticeMenu(menu.getAttribute('aria-expanded') !== 'true');
+menu.closest('nav').addEventListener('keydown', event => {
+  if (event.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true') {
+    setPracticeMenu(false);
+    menu.focus();
+  }
+});
+function showPractice(active) {
+  document.body.classList.toggle('practising', active);
+  setPracticeMenu(false);
+  if (!active) return;
+  window.scrollTo({top: 0, behavior: 'instant'});
+  practice ??= import('./arena.js?v=4').then(module => module.initArena()).catch(() => {
+    practice = null;
+    const content = $('#arena-content');
+    content.textContent = 'Practice could not load. Refresh the page to try again.';
+    content.removeAttribute('aria-busy');
+  });
+}
+function route() {const id=['scanner','arena','history','research','about'].includes(location.hash.slice(1))?location.hash.slice(1):'scanner';$$('.page').forEach(p=>{p.hidden=p.id!==id;p.classList.toggle('active',p.id===id);});$$('.nav-item').forEach(a=>{const active=a.hash===`#${id}`;a.classList.toggle('active',active);if(active)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});showPractice(id === 'arena');document.title=`LinkLens | ${ {scanner:'Scan console',arena:'Training arena',history:'Scan log',research:'Research lab',about:'Project guide'}[id]}`;}
 addEventListener('hashchange',route);route();
 
 function clearResults() {$('#result').hidden=true;$('#batch-result').hidden=true;currentResult=undefined;}
@@ -45,5 +70,4 @@ $('#export-history').onclick=()=>exportCSV(history,'linklens-history.csv');$('#c
 function renderResearch(m){const chosen=m.models.find(x=>x.name===m.deployed_model)||m.models.at(-1);const result=chosen.test;const cm=result.confusion_matrix;$('#home-accuracy').innerHTML=`${(result.accuracy*100).toFixed(2)}<small>%</small>`;$('#research-content').innerHTML=`<div class="metric-grid"><div class="metric-card"><span>Deployed model F1</span><strong>${pct(result.f1)}</strong><small>Phishing class · internal test</small></div><div class="metric-card"><span>Phishing recall</span><strong>${pct(result.recall)}</strong><small>Missed phishing cases: ${number(cm[1][0])}</small></div><div class="metric-card"><span>Test URLs</span><strong>${number(m.split.test.rows)}</strong><small>Zero domain overlap across splits</small></div><div class="metric-card"><span>Active features</span><strong>${m.feature_count}</strong><small>Reduced Logistic Regression</small></div></div><section class="surface"><h2>Model comparison</h2><p class="muted">${esc(m.deployed_model)} powers the demo. These are exploratory measurements on one historical dataset, not independent real-world validation.</p><div class="table-wrap" tabindex="0" role="region" aria-label="Scrollable data table"><table class="data-table"><thead><tr><th>Model</th><th>Accuracy</th><th>Precision</th><th>Recall</th><th>F1</th><th>False alarms</th></tr></thead><tbody>${m.models.map(x=>`<tr><td>${esc(x.name)}${x.name===m.deployed_model?' <span class="pill">Deployed</span>':''}</td><td>${pct(x.test.accuracy)}</td><td>${pct(x.test.precision)}</td><td>${pct(x.test.recall)}</td><td>${pct(x.test.f1)}</td><td>${pct(x.test.false_positive_rate)}</td></tr>`).join('')}</tbody></table></div><p class="footnote">Positive class: phishing. Threshold: ${m.binary_threshold}. False alarms = legitimate URLs classified as phishing. ${esc(m.split.model_selection)}</p><button class="secondary" id="download-metrics">Download full experiment results</button></section><div class="research-columns"><section class="surface"><h2>Data and experiment design</h2><p><a href="${esc(m.dataset.source)}" target="_blank" rel="noopener noreferrer">${esc(m.dataset.name)}</a></p><p class="footnote">${esc(m.dataset.authors)} · ${esc(m.dataset.license)}. Raw rows: ${number(m.dataset.raw_rows)}. Retained: ${number(m.dataset.retained_rows)}.</p><div class="table-wrap" tabindex="0" role="region" aria-label="Scrollable data table"><table class="data-table"><thead><tr><th>Split</th><th>URLs</th><th>Phishing URLs</th></tr></thead><tbody>${['train','validation','test'].map(k=>`<tr><td>${k.charAt(0).toUpperCase()+k.slice(1)}</td><td>${number(m.split[k].rows)}</td><td>${number(m.split[k].phishing)}</td></tr>`).join('')}</tbody></table></div><p class="footnote">${esc(m.split.method)} ${esc(m.split.preprocessing)}</p></section><section class="surface"><h2>Known limitations</h2><ul class="objectives">${m.limitations.map(s=>`<li>${esc(s)}</li>`).join('')}</ul></section></div><section class="surface"><h2>Why we reduced the feature set</h2><p>The larger model relied heavily on URL shape. Ordinary-looking paths could trigger very high scores. The reduced model removes URL length, path length, query length and path depth. It sacrifices some benchmark performance while reducing these direct shortcuts.</p><p class="footnote">This change does not eliminate dataset bias. HTTPS, account words and query structure can still distort a score. A separate dataset and broader error analysis are the next research steps.</p><div class="table-wrap" tabindex="0" role="region" aria-label="Scrollable data table"><table class="data-table"><thead><tr><th>Illustrative URL string</th><th>Deployed model score</th></tr></thead><tbody>${m.stress_probes.map(x=>`<tr><td class="url-cell">${esc(x.url)}</td><td>${(x.score*100).toFixed(1)}/100</td></tr>`).join('')}</tbody></table></div><p class="footnote">${esc(m.stress_note)}</p></section>`;$('#download-metrics').onclick=()=>download('linklens-experiment-results.json',JSON.stringify(m,null,2));}
 
 async function init(){try{model=await loadModel();$('#model-status').textContent='Model ready · runs locally';$('#model-status').classList.add('ready');$('#scan-button').disabled=false;}catch(e){$('#model-status').textContent='Model unavailable';$('#model-status').classList.add('status-error');$('#scan-error').textContent=e.message;}try{const r=await fetch('./model/metrics.json');if(!r.ok)throw new Error();metrics=await r.json();renderResearch(metrics);}catch{$('#research-content').innerHTML='<p class="error">Experiment results could not be loaded. Reload to try again.</p>';}try{const r=await fetch('./model/research.json');if(!r.ok)throw new Error();const research=await r.json();$('#paper-list').innerHTML=research.papers.map(p=>`<article class="paper"><a href="${esc(p.url)}" target="_blank" rel="noopener noreferrer">[${p.id}] ${esc(p.title)}</a><small>${esc(p.authors.join(', '))} · ${p.year} · ${esc(p.venue)}</small><p>${esc(p.method)}</p><p>${esc(p.finding)}</p><p><strong>Limitation / review assessment:</strong> ${esc(p.limitations)}</p><small>${esc(p.limitation_basis)} ${esc(p.evidence_status)}</small></article>`).join('');}catch{$('#paper-list').textContent='Literature references are included in the review report.';}}
-initArena();
 init();
