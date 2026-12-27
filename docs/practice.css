@@ -32,17 +32,15 @@ body.practising {
 }
 #arena-text span:first-child {font-size:21px;letter-spacing:-.8px}
 #arena-text[aria-pressed=true] {background:#d9f1e7;border-color:#3c8676}
-.practising main {padding:clamp(24px,4.2vh,58px) 24px 35px;max-width:770px;margin:0 auto}
+.practising main {padding:clamp(24px,4.2vh,58px) 24px 35px;max-width:750px;margin:0 auto}
 .practising .workspace {min-height:0;overflow:clip}
 #arena {
   --base:1.125rem;
-  --message:1.5rem;
-  --sender:1.375rem;
   --choice:1.375rem;
   --small:1rem;
   font-size:var(--base); line-height:1.48; overflow-wrap:anywhere;
 }
-#arena.larger {--base:1.4rem;--message:1.9rem;--sender:1.65rem;--choice:1.625rem;--small:1.2rem}
+#arena.larger {--base:1.4rem;--choice:1.625rem;--small:1.2rem}
 #arena .practice-icon {width:1.23em;height:1.23em;flex:none}
 #arena [tabindex="-1"]:focus {outline:none}
 .practice-heading {text-align:center}
@@ -55,7 +53,7 @@ body.practising {
 .segments i {background:#d6e1db;height:8px;border-radius:8px;flex:1}
 .segments .filled {background:#0c826a}
 #arena #arena-how {gap:7px; padding:5px 0 5px 4px; font-size:var(--small)}
-#arena :is(#arena-how,#arena-hint):hover {text-decoration:underline;text-underline-offset:4px}
+#arena #arena-how:hover {text-decoration:underline;text-underline-offset:4px}
 .stack {position:relative;isolation:isolate}
 .stack:not(.flat)::after,.stack:not(.flat)::before {
   content:"";position:absolute;inset:8px 12px -8px;background:#fbfffc;
@@ -78,34 +76,6 @@ body.practising {
 }
 #practice-card[data-direction=risk] .stamp-left {display:flex;background:#ffefeaf2;color:#a33125}
 #practice-card[data-direction=expected] .stamp-right {display:flex;background:#e0f6edf2;color:#05624f}
-.sender-row {display:flex;align-items:center;gap:14px;padding:17px 24px;flex-wrap:wrap}
-.portrait {display:block;flex:none;width:58px;height:58px}
-.portrait svg {display:block;width:100%;height:100%}
-.sender {flex:1;min-width:5em}
-#arena .sender h2 {font:700 var(--sender)/1.2 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;margin:0 0 2px;letter-spacing:-.45px}
-.sender span {display:block;font-size:var(--small);color:var(--soft);line-height:1.3}
-#arena .listen {font-size:var(--small);padding:10px 15px;border:1px solid #a8c6ba;border-radius:12px}
-#arena .listen:hover,#arena .listen[aria-pressed=true] {background:#e6f6f0}
-.message-scene {
-  background:#deeee4 url('./practice-pattern.svg') repeat;
-  padding:28px 32px 28px 36px; border-block:1px solid #d1e3d9;
-}
-.chat-bubble {
-  width:fit-content;max-width:92%; position:relative; color:#172f2e; background:#fff;
-  border-radius:4px 20px 20px 20px; padding:19px 24px 20px;
-  box-shadow:0 2px 3px #213b311f;
-}
-.chat-bubble:before {
-  content:"";position:absolute;left:-13px;top:0;border-top:17px solid white;border-left:17px solid transparent;
-}
-.chat-bubble p {font-size:var(--message);margin:0 0 12px;line-height:1.38;letter-spacing:-.25px}
-.practice-address {font-size:calc(var(--message) - 2px);display:flex;align-items:flex-start;gap:9px;color:#13589a;font-weight:600;line-height:1.35}
-#arena .practice-address .practice-icon {margin-top:2px; width:1.1em;height:1.1em}
-#practice-url {min-width:0;overflow-wrap:anywhere}
-.situation {padding:18px 25px 19px; display:flex;align-items:flex-start;gap:11px}
-.situation svg {color:var(--leaf);margin-top:2px}
-.situation p {margin:0}
-.situation strong {margin-right:.4em}
 .decisions {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:35px 0 12px}
 #arena [data-choice] {
   --tone:#a93123; --paint:#ffede8; --edge:#dc9486;
@@ -119,10 +89,7 @@ body.practising {
 .decision-symbol {display:grid;place-items:center;color:white;background:var(--tone);width:44px;height:44px;border-radius:50%;flex:none}
 #arena .decision-symbol svg {stroke-width:2.9; width:27px;height:27px}
 #arena [data-choice] small {font-size:var(--small);font-weight:550;letter-spacing:0;display:flex;gap:6px;align-items:center;margin-top:3px}
-.hint-line {display:flex;justify-content:center;margin-top:17px}
-#arena #arena-hint {font-size:var(--base);gap:7px}
-#hint-text {margin:3px auto 8px;background:#fff3ce;padding:14px 18px;border-radius:14px;scroll-margin:12px}
-.safe-note {display:flex;align-items:center;justify-content:center;text-align:center;font-size:var(--small);color:#526960;gap:7px;margin:7px 0 0}
+.safe-note {display:flex;align-items:center;justify-content:center;text-align:center;font-size:var(--small);color:#526960;gap:7px;margin:26px 0 0}
 #speech-status {flex-basis:100%;font-size:var(--small);color:#754321;margin:0}
 #speech-status:empty {display:none}
 #arena-feedback,#arena-result {
@@ -130,7 +97,7 @@ body.practising {
   border:1px solid #b6d2c6;scroll-margin:16px;
 }
 #arena-feedback[data-correct=true] {background:#e2f5eb}
-#arena-feedback[data-correct=false] {background:#fff;border-color:#c2d5ca;box-shadow:0 5px 20px #153a300a}
+#arena-feedback[data-correct=false] {background:#fff5e2;border-color:#e6c791;color:#59330c}
 #arena-feedback h2,#arena-result h2,#arena-help h2 {font-size:calc(var(--base) + 6px);margin:0 0 9px}
 #arena-feedback h2 {display:flex;align-items:center;gap:10px}
 #arena-feedback p {margin:6px 0}
@@ -142,12 +109,8 @@ body.practising {
 #arena .practice-secondary {background:#fff;color:#086554}
 #arena .practice-primary:hover {background:#054b40}
 #arena .practice-secondary:hover {background:#e8f6ef}
-#arena #arena-next {flex:1 1 auto; min-width:0}
-.feedback-controls {display:flex;flex-wrap:wrap-reverse;gap:12px;margin-top:17px}
+#arena #arena-next {width:100%;margin-top:12px}
 #arena-feedback .listen {background:white}
-#arena-feedback .next-step {margin-top:12px}
-#arena-feedback .next-step strong {display:block}
-#arena-feedback .chose {font-size:var(--small)}
 #arena-more {display:none}
 #arena-help {border:0;border-radius:22px;padding:28px;max-width:min(92vw,540px);background:#fff;color:var(--deep);line-height:1.45}
 #arena-help::backdrop {background:#062d29aa}
@@ -157,18 +120,7 @@ body.practising {
 #arena-help .practice-primary {width:100%}
 #arena-result {text-align:center;padding:28px}
 .result-mark {display:grid;place-items:center;border-radius:50%;width:76px;height:76px;margin:0 auto 16px;background:#ddf5e9;color:var(--leaf);font-size:36px}
-#arena-result h3 {font-size:calc(var(--base) + 3px);margin-bottom:12px;text-align:left}
 .practice-actions {display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin:0 auto 25px}
-.review {border-top:1px solid #d6e3dc;text-align:left}
-.review summary {display:flex;gap:12px;align-items:center;cursor:pointer;list-style:none;padding:14px 0;font-weight:650}
-.review summary::-webkit-details-marker {display:none}
-.review summary:after {content:'+';margin-left:auto;font-size:25px;color:var(--leaf)}
-.review[open] summary:after {content:'−'}
-.review small {display:block;font-size:var(--small);font-weight:500;color:var(--soft)}
-.review .portrait {width:46px;height:46px}
-.review p {margin:0 0 14px}
-.review .quoted {background:#f1f7f4;padding:12px;border-radius:12px}
-.review bdi {display:block;color:#13589a}
 .scanner-return {display:inline-block;margin:18px 0 0;color:var(--leaf)}
 @media(max-width:1050px){
  .practising .site-header{padding:12px 22px;gap:12px}
@@ -192,15 +144,12 @@ body.practising {
  .practising .site-header nav:not(.show-all) #arena-more ~ a {display:none}
  .practising .site-header nav.show-all::after {content:'';order:1;flex:0 0 100%}
  .practising .site-header nav.show-all #arena-more ~ a {order:2}
- .feedback-controls {gap:9px}
- .feedback-controls #arena-read {flex:1 1 auto}
- #arena .feedback-controls #arena-next {padding-inline:10px}
  .practising .site-header .nav-item {min-height:44px;line-height:1.3}
  .practising .site-header .nav-item {font-size:15px;padding:9px 11px}
  .practising #arena-text {font-size:15px;min-height:44px;padding:7px 10px;gap:6px}
  .practising main {padding:21px 16px 30px}
- #arena{--base:1.0625rem;--sender:1.18rem;--message:1.285rem;--choice:1.125rem;--small:.965rem}
- #arena.larger{--base:1.3rem;--sender:1.4rem;--message:1.6rem;--choice:1.32rem;--small:1.1rem}
+ #arena{--base:1.0625rem;--choice:1.125rem;--small:.965rem}
+ #arena.larger{--base:1.3rem;--choice:1.32rem;--small:1.1rem}
  #arena h1 {font-size:clamp(25px,6.9vw,34px);letter-spacing:-1px}
  #arena-instructions {margin-top:6px;font-size:var(--base);line-height:1.38}
  #arena-content {margin-top:8px}
@@ -208,43 +157,28 @@ body.practising {
  .segments {gap:4px}
  .segments i {height:7px}
  #arena #arena-how {gap:5px}
- .sender-row {gap:10px;padding:13px 14px}
- .sender {min-width:4.5em}
- .portrait {width:45px;height:45px}
- .sender span {font-size:var(--small)}
  #arena .listen {padding:8px 10px;gap:6px; font-size:var(--small);min-height:44px}
  #practice-card,.stack:not(.flat)::after,.stack:not(.flat)::before {border-radius:19px}
- .message-scene {padding:22px 16px 22px 23px}
- .chat-bubble {padding:14px 16px;max-width:100%;border-radius:3px 16px 16px 16px}
- .chat-bubble p {margin-bottom:9px}
- .chat-bubble::before {left:-9px;border-top-width:12px;border-left-width:12px}
- .practice-address {font-size:calc(var(--message) - 2px);gap:6px}
- .situation {padding:14px 15px;gap:8px;line-height:1.4}
- .situation strong {display:block;margin-bottom:2px}
  .decisions {margin-top:30px;gap:11px}
  #arena [data-choice] {min-height:108px;flex-direction:column;gap:7px;text-align:center;letter-spacing:-.45px;border-radius:16px;padding:11px 5px}
  .decision-symbol {width:33px;height:33px}
  #arena .decision-symbol svg {width:22px;height:22px}
  #arena [data-choice] small {justify-content:center}
- .hint-line {margin-top:11px}
- .safe-note {margin:3px 0 0;line-height:1.35}
+ .safe-note {margin:23px 0 0;line-height:1.35}
  #arena-feedback, #arena-result, #arena-help {padding:18px 16px}
  #arena-feedback h2,#arena-result h2 {font-size:calc(var(--base) + 4px)}
  #arena-feedback {margin-top:14px}
  #arena-feedback p {margin:9px 0}
  #arena-feedback p span {margin-left:0}
  .practice-actions button {width:100%}
- .review .portrait {width:38px;height:38px}
 }
 @media(max-width:370px){
  .practising main {padding:16px 12px 25px}
  .practising .site-header {padding-inline:12px}
  .practising .site-header .nav-item {padding-inline:7px}
- #arena [data-choice] {font-size:1.0625rem}
+ #arena [data-choice] {font-size:1.18rem}
  #arena.larger [data-choice] {font-size:1.26rem}
- .sender-row {padding:12px;gap:8px}
  #arena .listen {padding-inline:8px}
- .portrait {width:40px;height:40px}
  .round-line {gap:6px}
  .decisions {gap:9px}
 }
@@ -257,94 +191,70 @@ body.practising {
  .practising main{padding-top:22px}
  #arena h1{font-size:39px}
  #arena-content{margin-top:10px}
- .sender-row{padding-block:13px}
- .message-scene{padding-block:22px}
- .situation{padding-block:15px}
- .safe-note{margin:0}
- .hint-line{margin-top:12px}
+ .safe-note{margin:21px 0 0}
 }
 @media(prefers-reduced-motion:reduce){
  #practice-card:not(.answered).dragging,#arena [data-choice]:hover{transform:none!important}
 }
 @media(forced-colors:active){
- #arena button,.chat-bubble,.segments i{border:2px solid ButtonText}
+ #arena button,.segments i{border:2px solid ButtonText}
  .segments .filled{background:Highlight}
 }
 
-/* On mistakes, put the actual message and what to compare next to each other. */
-.lesson-top, .evidence-sender, .lesson-action, .lesson-caption {
-  display:flex;align-items:center;gap:10px;
+/* The address is plain text. Keep it legible at any size, without truncation. */
+.practising .skip:not(:focus) {clip-path:inset(50%)}
+.link-face {
+  position:relative;isolation:isolate;overflow:hidden;border-radius:inherit;
+  text-align:center;padding:28px 22px 24px;
 }
-.lesson-top {justify-content:space-between;flex-wrap:wrap}
-#arena-feedback .lesson-top h2 {margin:0}
-#arena-feedback .lesson-top h2 svg {color:#996006}
-#arena-feedback .chose {margin:3px 0 0;color:var(--soft)}
-#arena-feedback .lesson-method, #lesson-question {
-  font-size:calc(var(--base) + 2px);line-height:1.35;margin:18px 0 11px;
-  letter-spacing:-.25px;
+.link-face::before {
+  content:"";position:absolute;inset:0;z-index:-1;
+  background:radial-gradient(ellipse 72% 91% at center, white 39%,#f4fbf77a 98%),
+    url('./practice-pattern.svg') repeat;
 }
-#practice-card.evidence {
-  border:1px solid #ceded6;border-radius:16px;background:#f5f8f5;
-  box-shadow:none;padding:14px 18px;
+.portrait {width:80px;height:80px;margin:0 auto 10px}
+.portrait svg {display:block;width:100%;height:100%}
+#practice-site {font-size:calc(var(--base) + 4px);margin:0 0 15px;line-height:1.3}
+#practice-url {
+  display:block;overflow-wrap:anywhere;
+  font:650 clamp(1.65rem,2.45vw,2rem)/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
+  letter-spacing:-.3px;color:#144f86;
 }
-.evidence-sender .portrait {height:36px;width:36px}
-#arena .evidence .practice-address {font-size:var(--base)}
-#arena-feedback .lesson-context {
-  border-top:1px solid #d5e0d9;margin:12px 0 0;padding-top:10px;
-}
-.lesson-context strong {display:block;font-size:var(--small);color:var(--soft)}
+.link-host {display:inline-block;max-width:100%;vertical-align:top}
+#arena.larger #practice-url {font-size:2.5rem}
+#arena .listen {font-size:var(--small);padding:10px 16px;border:1px solid #a8c6ba;
+  border-radius:12px;background:#fff;margin-top:24px}
+#arena .listen:hover,#arena .listen[aria-pressed=true] {background:#e6f6f0}
 #arena mark {
-  color:#482f08;background:#ffe39a;font-weight:700;
-  border-radius:3px;box-shadow:inset 0 -2px #bb7a17;
+  color:#782604;background:#ffdf95;font-weight:750;
+  border-radius:3px;box-shadow:inset 0 -3px #b7631a;
   -webkit-box-decoration-break:clone;box-decoration-break:clone;
 }
-#arena-feedback .lesson-why {margin:15px 0 10px}
-#arena-feedback .lesson-action {
-  background:#e5f4ec;border-radius:12px;padding:12px 15px;
-  align-items:flex-start;color:#104c3e;margin:0;
+#unsafe-lesson .known-site {
+  display:flex;align-items:center;gap:8px;margin:13px 0 4px;color:#0f5749;
 }
-.lesson-action svg {margin-top:2px}
-#lesson-check {
-  border-top:1px solid #d4e0da;margin-top:20px;padding-top:17px;scroll-margin:16px;
-}
-.lesson-caption {font-size:var(--small);font-weight:700;color:var(--leaf);flex-wrap:wrap;gap:4px 12px}
-.lesson-caption {justify-content:space-between}
-.lesson-caption small {color:var(--soft);font-size:inherit;font-weight:500;margin-left:5px}
-#arena #lesson-read {padding:6px 10px;min-height:44px;max-width:100%;font-size:var(--small)}
-.practising .skip:not(:focus) {clip-path:inset(50%)}
-#lesson-question {margin:6px 0 12px}
-.lesson-options {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-#arena [data-lesson-choice] {
-  padding:12px 14px;justify-content:flex-start;text-align:left;
-  color:var(--deep);background:#fff; border:1.5px solid #82a69a;
-  min-height:62px;border-radius:14px;line-height:1.35;gap:12px;
-  font-size:var(--base);font-weight:600;opacity:1;
-}
-#arena [data-lesson-choice]:hover:enabled {border-color:var(--leaf);background:#eff9f4}
-.lesson-letter {
-  display:grid;place-items:center;flex:none;height:1.85em;width:1.85em;
-  font-size:var(--small);background:#e5f2eb;color:var(--leaf);border-radius:50%;
-}
-#arena [data-lesson-choice][data-picked=true] {background:#e4f6ec;border-color:#137054}
-#arena [data-lesson-choice][data-picked=false] {background:#fbf4e5;border-color:#ba7b1e}
-[data-picked=true] .lesson-letter {background:#11644e;color:white}
-[data-picked=false] .lesson-letter {background:#8e5211;color:white}
-#lesson-result {padding:13px 15px;margin-top:12px;border-radius:12px;scroll-margin:18px}
-#lesson-result[data-correct=true] {background:#def4e7;color:#154b39}
-#lesson-result[data-correct=false] {background:#fff1d3;color:#613608}
-#lesson-result strong {display:block;margin-bottom:3px}
-#arena [data-lesson-choice] > span:last-child {min-width:0;overflow-wrap:anywhere}
+.known-site bdi {font-weight:750;overflow-wrap:anywhere}
+#arena #arena-feedback:not(:has(#unsafe-lesson)) #verdict {margin-bottom:0}
+#arena #arena-feedback:not(:has(#unsafe-lesson)) {text-align:center}
+#arena #arena-feedback:not(:has(#unsafe-lesson)) h2 {justify-content:center}
+#practice-card.answered .link-face {padding:19px 20px}
+#practice-card.answered .portrait {width:54px;height:54px;margin-bottom:5px}
+#practice-card.answered #practice-site {margin-bottom:8px}
+#practice-card.answered .listen {margin-top:15px}
+#arena .safe-note {margin-top:23px}
 @media(max-width:610px) {
-  .lesson-options {grid-template-columns:1fr;gap:9px}
-  #arena [data-lesson-choice] {min-height:56px; padding:10px 12px;gap:9px}
-  #arena-feedback[data-correct=false] {padding:16px 14px}
-  #practice-card.evidence {padding:12px 13px}
-  #arena-feedback .lesson-top h2 {gap:6px}
-  #arena-feedback .lesson-action {padding:12px}
-  #arena-feedback .lesson-method {margin-top:14px}
-  .lesson-top {gap:8px}
-  .lesson-top .listen {flex:1 1 auto}
-  .lesson-context strong {margin-bottom:3px}
+  #arena [data-choice] {font-size:1.35rem}
+  #arena.larger [data-choice] {font-size:1.6rem}
+  .link-face {padding:23px 13px}
+  .portrait {width:67px;height:67px}
+  #practice-url {font-size:clamp(1.28rem,5.8vw,1.7rem);letter-spacing:0}
+  #arena.larger #practice-url {font-size:1.7rem}
+  #practice-site {margin-bottom:12px}
+  #practice-card.answered .link-face {padding:12px}
+  #practice-card.answered .portrait {display:none}
+  #arena .listen {margin-top:20px}
+  #arena .safe-note {font-size:var(--small)}
+  #unsafe-lesson .known-site {align-items:flex-start}
 }
 @media(forced-colors:active) {
   #arena mark {color:HighlightText;background:Highlight;text-decoration:underline}

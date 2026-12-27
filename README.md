@@ -29,7 +29,7 @@ Do not open `docs/index.html` directly: browser module and JSON loading require 
 - Browser-local scan history (optional), CSV export and JSON analysis export.
 - A research dashboard with measured metrics, split details, stress probes, limitations and eight verified IEEE references.
 - Responsive desktop/mobile layout and keyboard controls.
-- A Training Arena with 30 fictional messages, read-aloud support and five-message practice sets.
+- A Training Arena with 30 fictional links, large text, read-aloud support and five-link practice sets.
 
 ## What the result means
 
@@ -77,40 +77,28 @@ The model uses recomputed URL-only features from this dataset. The eight-paper r
 
 ## Training Arena
 
-Open `#arena` for a short practice session designed for older adults. Each card
-pairs a fictional text with a situation the reader can check. Learners can
-swipe left for “Looks risky” and right for “Looks genuine”, use the matching
-buttons, or press the left and right arrow keys. No timer runs. A hint is
-available before each decision. Afterward, the card explains the clue and
-suggests a practical next step.
+Open `#arena` to practise checking one URL at a time. Swipe left for **Unsafe**
+and right for **Safe**, use the large buttons, or press the arrow keys.
+There are 15 fictional websites with a matching link and an imitation for
+each one. The links are plain text and cannot be opened.
 
-A missed answer highlights the exact clues in the original text and the
-learner’s situation. A short follow-up uses a similar example to practise
-the same check. Its two options appear in random order. The learner can
-retry or skip it without changing the five-message score. The lesson,
-follow-up question and tip have separate read-aloud controls. The summary lets learners review the examples,
-repeat only missed messages, or try another set.
+In this exercise, each site's expected hostname is its name without spaces
+followed by `.test`. Only an exact match counts as Safe. These labels apply
+to the exercise alone. A real URL's spelling cannot establish its safety.
 
-- The 30 cards in `docs/practice-deck.js` are fictional and use inert `.test`
-  addresses. Each set includes both kinds of messages. All six sets can be
-  played before a card repeats. The first visit begins with a delivery fee
-  and a library reminder.
-- The answers are written for these situations. The scanner model does not
-  grade messages or open the addresses. Even a plausible text can be forged.
-- The text size preference and whether practice has started are saved locally
-  when storage is available. Answers stay in memory. No age or account is
-  requested. Read aloud uses the browser’s speech service and prefers a local
-  English voice when available. It reads only practice content.
-- The excerpts in `docs/lesson-clues.js` and follow-up questions in
-  `docs/lesson-questions.js` match the 30 card IDs. These clues are specific
-  to the examples and never change the scanner’s classification.
-- The practice logic lives in `docs/practice.js`. Run `npm test` to check the
-  card set, grading, retries, repeat-answer protection and swipe thresholds,
-  alongside the existing scanner tests.
+Only **Unsafe links marked Safe** get an explanation. The exercise highlights
+the misleading part of the URL, explains it and shows the expected site name.
+Every other answer gets a short verdict. Learners can retry missed links or
+try five more. The scanner works independently.
 
-The examples use consumer guidance from the [FTC on unexpected texts](https://consumer.ftc.gov/articles/how-recognize-and-report-spam-text-messages),
-the [Reserve Bank of India on KYC fraud](https://rbi.org.in/financialeducation/FLW2026/English/69656_RBI%20FLW%20KYC%20Fraud%20POSM_Leaflet%20A5.pdf)
-and [NPCI on payment fraud](https://www.npci.org.in/fraud-awareness).
+The text size preference and whether link practice has started are saved
+locally when available. Answers stay in memory. Read aloud prefers a local
+English voice when available. It reads only practice content.
+
+Run `npm test` to verify the 30 fictional addresses, all four choice/outcome
+combinations, grading, retries, swipe thresholds and the existing scanner.
+See [IANA's special-use domains](https://www.iana.org/assignments/special-use-domain-names)
+for the reserved `.test` suffix.
 
 ## GitHub Pages
 

@@ -1,4 +1,4 @@
-// Each five-message set includes both kinds of example. Deal every card before
+// Each five-link set includes both kinds of example. Deal every card before
 // repeating any, except when the learner explicitly asks to revisit a mistake.
 function shuffle(cards, random) {
   const result = [...cards];
@@ -51,4 +51,9 @@ export function swipeDirection(dx, dy, width) {
   const threshold = Math.max(46, Math.min(width * 0.20, 100));
   if (Math.abs(dx) < threshold || Math.abs(dx) < Math.abs(dy) * 1.4) return null;
   return dx < 0 ? 'risk' : 'expected';
+}
+
+// Only a false sense of safety needs the detailed explanation.
+export function needsExplanation(card, response) {
+  return card?.risky === true && response?.choice === 'expected';
 }

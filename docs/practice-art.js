@@ -1,4 +1,4 @@
-// Decorative sender portraits. Labels are in the card, never embedded in the artwork.
+// Decorative illustrations for the practice sites. Labels are in the card, never embedded in the artwork.
 const portraits = {
   parcel: ['#FFE8A7', `
     <path fill="#ECA455" d="M15 27 37 15 65 25 65 52 43 65 15 54Z"/>
