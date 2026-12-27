@@ -1,6 +1,6 @@
-import { CARDS } from './practice-deck.js?v=6';
-import { avatar } from './practice-art.js';
-import { makeSets, begin, answer, advance, missed, swipeDirection, needsExplanation } from './practice.js?v=6';
+import { CARDS } from './practice-deck.js?v=7';
+import { avatar } from './practice-art.js?v=7';
+import { makeSets, begin, answer, advance, missed, swipeDirection, needsExplanation } from './practice.js?v=7';
 
 const paths = {
   audio: '<path d="M3 9h4l5-5v16l-5-5H3zM16 8a6 6 0 0 1 0 8M19 4a11 11 0 0 1 0 16"/>',
@@ -92,7 +92,7 @@ function choices() {
       <span class="decision-symbol">${icon('check')}</span><span>Safe<small>Swipe right ${icon('right')}</small></span>
     </button>
   </div>
-  <p class="safe-note">${icon('shield')} Fictional practice links. Nothing opens.</p>`;
+  <p class="safe-note">${icon('shield')} Practice only. These links never open.</p>`;
 }
 
 function feedback(card, response, last) {
@@ -127,25 +127,13 @@ function resultView(state) {
 export function initArena() {
   const $ = selector => document.querySelector(selector);
   const root = $('#arena'), content = $('#arena-content'), help = $('#arena-help');
-  const sizeButton = $('#arena-text'), speechStatus = $('#speech-status');
-  // Only the first visit starts with the two introductory examples.
+  const speechStatus = $('#speech-status');
+  // Only the first visit starts with the introductory examples.
   let firstVisit = true;
-  try { firstVisit = localStorage.getItem('linklens.linkPractice') !== 'yes'; } catch {}
+  try { firstVisit = localStorage.getItem('linklens.indiaPractice') !== 'yes'; } catch {}
   let sets = makeSets(CARDS, firstVisit);
   let state = begin(sets.shift());
   let speaking, speechTimer;
-
-  function textSize(large) {
-    root.classList.toggle('larger', large);
-    sizeButton.setAttribute('aria-pressed', String(large));
-    sizeButton.lastElementChild.textContent = large ? 'Standard text' : 'Larger text';
-  }
-  try { textSize(localStorage.getItem('linklens.largePractice') === 'true'); } catch {}
-  sizeButton.onclick = () => {
-    const large = !root.classList.contains('larger');
-    textSize(large);
-    try { localStorage.setItem('linklens.largePractice', String(large)); } catch {}
-  };
 
   function stopSpeech() {
     const old = speaking;
@@ -168,7 +156,7 @@ export function initArena() {
     if (needsExplanation(card, response)) text.push(card.why, card.site + ' uses ' + card.known);
     if (!response) text.push('Left for unsafe. Right for safe.');
     const words = text.join('. ').replaceAll('https://', 'H T T P S, colon, slash slash, ')
-      .replace(/\.(?=[a-z])/gi, ' dot ').replaceAll('/', ' slash ').replaceAll('-', ' dash ').replaceAll('0', ' zero ');
+      .replace(/\.(?=[a-z0-9])/gi, ' dot ').replaceAll('/', ' slash ').replaceAll('-', ' dash ').replaceAll('0', ' zero ').replaceAll('1', ' one ');
     const utterance = new SpeechSynthesisUtterance(words);
     utterance.lang = 'en-IN';
     utterance.rate = 0.9;
@@ -198,7 +186,7 @@ export function initArena() {
     if (next === state) return;
     state = next;
     if (firstVisit) {
-      try { localStorage.setItem('linklens.linkPractice', 'yes'); } catch {}
+      try { localStorage.setItem('linklens.indiaPractice', 'yes'); } catch {}
       firstVisit = false;
     }
     render(true);
@@ -216,7 +204,6 @@ export function initArena() {
     const {index, cards, complete, answers} = state;
     const response = answers[index];
     $('#arena-title').textContent = complete ? 'Practice complete' : 'Is this link safe?';
-    $('#arena-instructions').textContent = 'Check whether the web address matches the name.';
     $('#arena-instructions').hidden = complete || !!response;
     if (complete) {
       content.innerHTML = resultView(state);

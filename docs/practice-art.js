@@ -95,6 +95,46 @@ const portraits = {
     <path fill="#5D99BF" d="M25 51H35V61H25Z"/>
     <path d="M13 61H47M47 59H66"/>
   `],
+  phone: ['#DCD9FF', `
+    <g transform="rotate(10 40 40)">
+      <rect x="24" y="12" width="32" height="55" rx="7" fill="#627DC0"/>
+      <rect x="27" y="15" width="26" height="48" rx="4" fill="#8DE1DF" stroke-width="1.8"/>
+      <path fill="#D9FAF4" stroke="none" d="M28 36 46 16H49Q52 16 52 19V21L28 48ZM28 53 52 26V31L28 58Z"/>
+      <path fill="#213B42" stroke-width="1.8" d="M34 15H46V17Q46 19 44 19H36Q34 19 34 17Z"/>
+      <path d="M36 59H44M18 29Q13 36 18 43M12 25Q5 36 12 47M62 29Q67 36 62 43M68 25Q75 36 68 47"/>
+    </g>
+  `],
+  train: ['#C9EAF5', `
+    <path d="M32 53 19 65M48 53 61 65M25 60H55M29 64H51"/>
+    <path fill="#506E82" d="M23 48H57L52 55H28Z"/>
+    <path fill="#FFF9E8" d="M20 29Q20 13 40 13T60 29V44Q60 51 53 51H27Q20 51 20 44Z"/>
+    <path fill="#E76B59" d="M20 34 40 39 60 34V44Q60 51 53 51H27Q20 51 20 44Z"/>
+    <path fill="#78C9D9" d="M25 31Q25 23 30 23H50Q55 23 55 31L40 34Z"/>
+    <path d="M40 23V34M37 18H43" stroke-width="2.2"/>
+    <circle cx="29" cy="43" r="3.1" fill="#FFF2AF" stroke-width="2"/>
+    <circle cx="51" cy="43" r="3.1" fill="#FFF2AF" stroke-width="2"/>
+  `],
+  wallet: ['#D2F1D8', `
+    <path fill="#AC603D" d="M14 32Q14 28 19 27L54 20Q59 19 59 24V50H14Z"/>
+    <g transform="rotate(-19 40 32)">
+      <rect x="24" y="20" width="34" height="21" rx="2" fill="#5DC393"/>
+      <path fill="#CEFAAF" stroke-width="1.8" d="M28 28Q32 28 32 24H50Q50 28 54 28V36H28Z"/>
+      <circle cx="41" cy="31" r="4.5" fill="#5DC393" stroke-width="1.8"/>
+    </g>
+    <path fill="#EB9B50" d="M14 31Q14 35 20 35H59Q64 35 64 40V56Q64 61 59 61H20Q14 61 14 55Z"/>
+    <path fill="#FFCB74" d="M66 42H53A6 6 0 0 0 53 54H66Z"/>
+    <circle cx="54" cy="48" r="2" fill="#213B42" stroke="none"/>
+    <path d="M20 41V54" stroke="#FFCE7D" stroke-dasharray="2 4" stroke-width="2"/>
+  `],
+  identity: ['#FFE1CA', `
+    <rect x="12" y="21" width="56" height="40" rx="6" fill="#FFFCED"/>
+    <path fill="#50B6BB" d="M12 32V27Q12 21 18 21H62Q68 21 68 27V32Z"/>
+    <rect x="35" y="13" width="10" height="14" rx="3" fill="#FFD36E" stroke-width="2.2"/>
+    <circle cx="40" cy="18" r="1.5" fill="#213B42" stroke="none"/>
+    <path fill="#7DA9DD" d="M19 55Q19 47 28 47T37 55Z" stroke-width="2.1"/>
+    <circle cx="28" cy="42" r="5.5" fill="#F3B078" stroke-width="2.1"/>
+    <path d="M44 41H60M44 47H56M44 53H51" stroke-width="2.2"/>
+  `],
 };
 
 export function avatar(type) {

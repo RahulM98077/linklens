@@ -1,52 +1,201 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Inspect a link, understand the signals, and train your eye. Explainable phishing URL research with browser-local machine learning."><meta name="theme-color" content="#0b0d0d"><title>LinkLens | Scan console</title><link rel="icon" type="image/svg+xml" href="./favicon.svg"><link rel="stylesheet" href="./style.css?v=4">
-<link rel="stylesheet" href="./practice.css?v=6">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Check web addresses for signs of phishing and practise spotting misleading links. LinkLens checks the text in your browser without opening the link.">
+  <meta name="theme-color" content="#f5f8f4">
+  <title>LinkLens | Scanner</title>
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=7">
+  <link rel="stylesheet" href="./style.css?v=7">
+  <link rel="stylesheet" href="./practice.css?v=7">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
-<a class="brand" href="#scanner" aria-label="LinkLens home"><svg class="brand-icon" viewBox="0 0 40 40" fill="none" aria-hidden="true"><path d="M20 3 34 9v11c0 8-8 14-14 17C14 34 6 28 6 20V9L20 3Z" stroke="currentColor" stroke-width="2"/><path d="M16 12v13h11M24 12v7h-7" stroke="currentColor" stroke-width="3"/></svg><span>LinkLens<small>THE URL RESEARCH ARCADE</small></span></a>
-<nav id="site-nav" aria-label="Main navigation"><a href="#scanner" class="nav-item active">Scanner</a><a href="#arena" class="nav-item">Training arena <span class="nav-tag">PRACTICE</span></a><button id="arena-more" aria-expanded="false" aria-controls="site-nav">More <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m5 7 5 5 5-5"/></svg></button><a href="#history" class="nav-item">Scan log <span class="count" id="history-count">0</span></a><a href="#research" class="nav-item">Research</a><a href="#about" class="nav-item">Guide</a></nav>
-<div class="session-hud"><span>THIS SESSION</span><strong><span id="session-scans">0</span> scans</strong></div>
-<button type="button" id="arena-text" aria-pressed="false" aria-controls="arena"><span aria-hidden="true">Aa</span> <span>Larger text</span></button>
+  <a class="brand" href="#scanner" aria-label="LinkLens home">
+    <svg class="brand-icon" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+      <path d="M20 3 34 9v11c0 8-8 14-14 17C14 34 6 28 6 20V9L20 3Z" stroke="currentColor" stroke-width="2"/>
+      <path d="M16 12v13h11M24 12v7h-7" stroke="currentColor" stroke-width="3"/>
+    </svg>LinkLens
+  </a>
+  <nav id="site-nav" aria-label="Main navigation">
+    <a href="#scanner" class="nav-item active">Scanner</a>
+    <a href="#arena" class="nav-item">Training arena</a>
+    <button id="arena-more" aria-expanded="false" aria-controls="site-nav">More
+      <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m5 7 5 5 5-5"/></svg>
+    </button>
+    <a href="#history" class="nav-item">Scan log <span class="count" id="history-count">0</span></a>
+    <a href="#research" class="nav-item">Research</a>
+    <a href="#about" class="nav-item">Guide</a>
+  </nav>
+  <button type="button" id="arena-text" aria-pressed="false" aria-controls="main"><span aria-hidden="true">Aa</span> <span>Larger text</span></button>
 </header>
-<div class="workspace"><div class="topbar"><span>TEAM 02 <span class="muted">/</span> MINI PROJECT</span><span id="model-status" role="status">Loading model…</span></div>
-<main id="main">
+<div class="workspace">
+<main id="main" tabindex="-1">
 <section id="scanner" class="page active" aria-labelledby="scanner-title">
-<div class="heading-row"><div><p class="eyebrow"><span class="crosshair" aria-hidden="true">+</span> YOUR NEXT CLICK, EXAMINED</p><h1 id="scanner-title">Every link has clues.<br><span>Learn to spot them.</span></h1><p class="lede">Paste a URL. Get a model score and the reasons behind it.<br class="desktop-break"> All analysis runs in your browser. We never visit the link.</p></div><a class="arena-teaser" href="#arena"><span class="teaser-head">LINK PRACTICE <span aria-hidden="true">✦</span></span><strong>Can you spot<br>an unsafe link?</strong><span class="teaser-bottom">5 links <span>No time limit</span></span><span class="teaser-cta">Try the training arena →</span></a></div>
-<div class="stat-strip" aria-label="Project facts"><div><span>ACTIVE URL FEATURES</span><strong>10 <small>signals</small></strong></div><div><span>INTERNAL TEST ACCURACY</span><strong id="home-accuracy">92.36<small>%</small></strong></div><div><span>INFERENCE LOCATION</span><strong>Your <small>browser</small></strong></div><div><span>SUBMITTED SITE REQUESTS</span><strong>0 <small>always</small></strong></div></div>
-<div class="scanner-layout"><div class="scan-card"><div class="console-heading"><span><span class="console-symbol" aria-hidden="true">⌘</span> SCAN CONSOLE</span><span class="console-detail">URL TEXT ONLY</span></div><div class="tabs" role="tablist" aria-label="Scan mode"><button id="single-tab" class="tab active" role="tab" aria-selected="true" aria-controls="single-panel">Single link</button><button id="batch-tab" class="tab" role="tab" aria-selected="false" aria-controls="batch-panel">Batch scan <span>50 MAX</span></button></div>
-<form id="scan-form" novalidate><div id="single-panel" role="tabpanel" aria-labelledby="single-tab"><label for="url-input">Drop a link into the console</label><div class="url-field"><span aria-hidden="true">https://</span><input id="url-input" type="text" inputmode="url" autocomplete="off" spellcheck="false" placeholder="Paste a website URL" maxlength="8192" aria-describedby="url-help scan-error"></div><p class="field-help" id="url-help">HTTP or HTTPS. If you leave out the scheme, we use HTTPS.</p><div class="examples"><span>LOAD EXAMPLE</span><button type="button" data-sample="https://www.wikipedia.org">Simple URL</button><button type="button" data-sample="http://account-verify.example.test/login?confirm=123456">Fictional complex URL</button></div></div>
-<div id="batch-panel" role="tabpanel" aria-labelledby="batch-tab" hidden><label for="batch-input">One URL per line <span class="muted">(up to 50)</span></label><textarea id="batch-input" rows="5" placeholder="https://www.wikipedia.org&#10;https://example.com/path"></textarea><div class="file-line"><label class="file-label" for="batch-file">Import a .txt file</label><input id="batch-file" type="file" accept=".txt,text/plain"><span class="field-help">Plain text, up to 100 KB.</span></div></div><p id="scan-error" class="error" role="alert"></p><div class="scan-actions"><label class="check-label"><input type="checkbox" id="remember-scans" checked> Save in this browser</label><button class="primary" id="scan-button" type="submit" disabled>Run analysis</button></div></form></div>
-<aside class="how-card"><p class="eyebrow">THE MISSION BRIEF</p><h2>What happens<br>after you scan?</h2><ol><li><span aria-hidden="true">⌕</span><div><strong>Read the structure</strong><p>Extract patterns from the hostname, characters and query.</p></div></li><li><span aria-hidden="true">∑</span><div><strong>Run the model</strong><p>Apply ten learned weights to calculate a score.</p></div></li><li><span aria-hidden="true">≡</span><div><strong>See the reasoning</strong><p>Inspect what raised or lowered that score.</p></div></li></ol><a href="#research" class="text-link">View model evidence</a></aside></div>
-<div class="notice"><span aria-hidden="true">!</span><p><strong>A model score, not a safety certificate.</strong> Low scores do not prove a site is safe. This prototype reads URL text, so it cannot inspect the page or verify its reputation.</p></div><section id="result" class="result-section" hidden aria-live="polite"></section><section id="batch-result" class="result-section" hidden aria-live="polite"></section>
-<div class="bottom-strip"><div><span aria-hidden="true">◈</span><p><strong>Your links stay local</strong><span>No prediction server</span></p></div><div><span aria-hidden="true">≡</span><p><strong>Every contribution visible</strong><span>Understand the model calculation</span></p></div><div><span aria-hidden="true">▥</span><p><strong>Evidence you can inspect</strong><span>Data, metrics and eight papers</span></p></div></div>
+  <div class="page-heading">
+    <h1 id="scanner-title">Check a link</h1>
+    <p>Look for signs of phishing without opening the website.</p>
+  </div>
+  <div class="scanner-core">
+    <div class="surface scan-card">
+      <div class="tabs" role="tablist" aria-label="Scan mode">
+        <button id="single-tab" class="tab active" role="tab" aria-selected="true" aria-controls="single-panel">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7L12 5m2 6a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7L12 19"/></svg>
+          Single link
+        </button>
+        <button id="batch-tab" class="tab" role="tab" aria-selected="false" aria-controls="batch-panel" tabindex="-1">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.2M3 12h.2M3 18h.2" /></svg>
+          Batch scan
+        </button>
+      </div>
+      <form id="scan-form" novalidate>
+        <div id="single-panel" role="tabpanel" aria-labelledby="single-tab">
+          <label for="url-input">Paste a web address</label>
+          <textarea id="url-input" rows="1" inputmode="url" autocapitalize="off" autocomplete="off" spellcheck="false" placeholder="Type or paste a link here" maxlength="8192" aria-describedby="url-help scan-error"></textarea>
+          <div class="examples" id="url-help">
+            <span>Load an example</span>
+            <button type="button" data-sample="simple">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h2c6 0 8 12 14 12h2m-3-3 3 3-3 3M3 18h2c2 0 3-1 4-2.5M15 8.5C16 7 17 6 19 6h2m-3-3 3 3-3 3"/></svg>
+              Simple URL
+            </button>
+            <button type="button" data-sample="fictional">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h2c6 0 8 12 14 12h2m-3-3 3 3-3 3M3 18h2c2 0 3-1 4-2.5M15 8.5C16 7 17 6 19 6h2m-3-3 3 3-3 3"/></svg>
+              Fictional URL
+            </button>
+          </div>
+          <span class="sr-only" role="status" id="sample-status"></span>
+        </div>
+        <div id="batch-panel" role="tabpanel" aria-labelledby="batch-tab" hidden>
+          <label for="batch-input">Paste one link per line <span class="muted">(up to 50)</span></label>
+          <textarea id="batch-input" rows="5" autocapitalize="off" spellcheck="false" placeholder="https://www.flipkart.com&#10;https://sbi.bank.in"></textarea>
+          <div class="file-line">
+            <input id="batch-file" type="file" class="sr-only" accept=".txt,text/plain" aria-describedby="file-info">
+            <label class="secondary" for="batch-file">Import a .txt file</label>
+            <span class="muted" id="file-info">Plain text, up to 100 KB</span>
+          </div>
+        </div>
+        <p id="scan-error" class="error" role="alert"></p>
+        <div class="scan-actions">
+          <label class="check-label"><input type="checkbox" id="remember-scans" checked> Save in this browser</label>
+          <button class="primary" id="scan-button" type="submit" disabled>
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+            <span>Scan link</span>
+          </button>
+        </div>
+      </form>
+      <div class="scan-note">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 8 3v6q0 7-8 11-8-4-8-11V5Z"/><path d="m8 11 3 3 5-5"/></svg>
+        <span id="model-status" role="status">Loading the scanner…</span>
+      </div>
+    </div>
+    <p class="notice">A low risk score cannot guarantee that a website is safe. <a href="#about">How it works</a></p>
+  </div>
+  <section id="result" class="result-section" hidden aria-live="polite"></section>
+  <section id="batch-result" class="result-section" hidden aria-live="polite"></section>
+  <a class="arena-teaser" href="#arena">
+    <span class="teaser-art" aria-hidden="true"></span>
+    <span><strong>Can you spot an unsafe link?</strong><span>Practise with 5 links in the Training arena.</span></span>
+    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+  </a>
 </section>
 <section id="arena" class="page" aria-labelledby="arena-title" hidden>
   <div class="practice-heading">
     <h1 id="arena-title">Is this link safe?</h1>
-    <p id="arena-instructions">Check whether the web address matches the name.</p>
+    <p id="arena-instructions">Does this web address belong to the service shown?</p>
   </div>
   <div id="arena-content" aria-busy="true"><p>Getting your practice links ready…</p></div>
   <p id="speech-status" role="status"></p>
   <dialog id="arena-help" aria-labelledby="help-title">
     <form method="dialog"><button aria-label="Close instructions" class="help-close">×</button></form>
     <h2 id="help-title">How to practise</h2>
-    <p>Each card shows one fictional link. In this game, the correct website is the name without spaces followed by <strong>.test</strong>. For example, Hill Bank uses <strong>hillbank.test</strong>.</p>
-    <p>Read the full website name after <strong>https://</strong> up to the next slash or the end of the address.</p>
+    <p>Each card shows a familiar service and one address. Some are official homepages. Others are made-up imitations.</p>
+    <p>Start after <strong>https://</strong>. Read the whole website name up to the next slash or the end of the address. For example, Amazon India uses <strong>www.amazon.in</strong>.</p>
     <ul>
-      <li><strong>Unsafe</strong> · Swipe left if the website name is different.</li>
-      <li><strong>Safe</strong> · Swipe right if it matches exactly.</li>
+      <li><strong>Unsafe</strong> · Swipe left if the address leads somewhere else.</li>
+      <li><strong>Safe</strong> · Swipe right if it matches the service’s official address.</li>
     </ul>
-    <p>You can also tap a button or use the arrow keys. These labels apply only to this exercise. A matching name alone cannot prove a real link is safe.</p>
+    <p>You can also tap a button or use the arrow keys. “Safe” only means a match in this exercise. If you’re unsure about a real link, open the official app yourself.</p>
     <form method="dialog"><button class="practice-primary">Got it</button></form>
   </dialog>
 </section>
-<section id="history" class="page" aria-labelledby="history-title" hidden><p class="eyebrow">YOUR LOCAL ACTIVITY</p><div class="section-header"><div><h1 id="history-title">Scan log</h1><p class="lede">Up to 100 recent checks, stored only in this browser.</p></div><div class="toolbar"><button id="export-history" class="secondary">Export CSV</button><button id="clear-history" class="text-button danger">Clear history</button></div></div><div class="surface" id="history-content"></div><p class="footnote">URLs can contain personal information. Turn off “Save in this browser” when checking private links.</p></section>
-<section id="research" class="page" aria-labelledby="research-title" hidden><p class="eyebrow">OPEN THE BLACK BOX</p><h1 id="research-title">The research lab.</h1><p class="lede">Measured experiments, model comparisons and the limits of this prototype.</p><div id="research-content" class="research-content"><p>Loading measured results…</p></div><section class="surface references"><h2>Literature review</h2><p class="muted">Eight verified papers inform the project. Findings below describe the source papers, not LinkLens results.</p><div id="paper-list"></div></section></section>
-<section id="about" class="page" aria-labelledby="about-title" hidden><p class="eyebrow">TEAM 02 / MINI PROJECT</p><h1 id="about-title">Small model.<br><span>Visible reasoning.</span></h1><p class="lede">LinkLens: Explainable Phishing URL Detection Using Lightweight Machine Learning.</p><div class="about-grid"><section class="surface"><h2>What we built</h2><p>A web application that estimates phishing risk from a URL’s structure and explains the model’s calculation. The site performs inference locally and does not contact the URL you enter.</p><h3>Our objectives</h3><ol class="objectives"><li>Build a reproducible URL-only classification pipeline with separate training, validation and test domain groups.</li><li>Compare lightweight models and feature sets using phishing recall, F1, false alarms and runtime.</li><li>Deliver an accessible interface with feature explanations, batch checking and local scan history.</li></ol></section><section class="surface"><h2>The project team</h2><div class="person"><span class="avatar" aria-hidden="true">RM</span><div><strong>Rahul Mahaseth</strong><span>Team member</span></div></div><div class="person"><span class="avatar blue" aria-hidden="true">SM</span><div><strong>Shekhar Mandal</strong><span>Team member</span></div></div><div class="person"><div><small>PROJECT GUIDE</small><strong>Prof. Renuka Devi K</strong></div></div><p>Semester 5 · Section C<br>Department of Machine Learning<br>B.M.S. College of Engineering</p></section></div><section class="surface"><h2>A quick demo route</h2><ol class="objectives"><li>Scan a URL and explain that we inspect only its text.</li><li>Show the risk score, domain and strongest model contributions.</li><li>Try a batch, inspect a result and export the scan log.</li><li>Try the Training arena. Mark an unsafe practice link as Safe to see the clue you missed.</li><li>Open Research to explain the benchmark and next experiments.</li></ol><p class="footnote">Feature contributions describe the model’s calculation. They do not establish whether a website is malicious.</p></section></section>
-</main><footer class="footer"><span><strong>LinkLens</strong> <span class="muted">/ inspect · understand · learn</span></span><span>BMSCE · AI &amp; ML <span class="footer-divider">/</span> Research prototype</span></footer></div><div id="toast" role="status" class="toast" hidden></div><script type="module" src="./app.js?v=6"></script>
-</body></html>
+<section id="history" class="page" aria-labelledby="history-title" hidden>
+  <div class="page-heading">
+    <h1 id="history-title">Scan log</h1>
+    <p>Your last 100 saved checks are kept in this browser.</p>
+  </div>
+  <div class="section-header">
+    <strong>Scans this session <span id="session-scans">0</span></strong>
+    <div class="toolbar">
+      <button id="export-history" class="secondary">Export CSV</button>
+      <button id="clear-history" class="text-button danger">Clear history</button>
+    </div>
+  </div>
+  <div class="surface" id="history-content"></div>
+  <p class="footnote">Links can contain personal information. Turn off “Save in this browser” before checking private links.</p>
+</section>
+<section id="research" class="page" aria-labelledby="research-title" hidden>
+  <div class="page-heading">
+    <h1 id="research-title">Scanner research</h1>
+    <p>How the model performed and where it can make mistakes.</p>
+  </div>
+  <div id="research-content" class="research-content"><p>Loading measured results…</p></div>
+  <section class="surface references">
+    <h2>Literature review</h2>
+    <p class="muted">These eight papers informed the project. The findings below are from the original studies.</p>
+    <div id="paper-list"></div>
+  </section>
+</section>
+<section id="about" class="page" aria-labelledby="about-title" hidden>
+  <div class="page-heading">
+    <h1 id="about-title">Your LinkLens guide</h1>
+    <p>Check a link or learn to spot a misleading address.</p>
+  </div>
+  <div class="about-grid">
+    <section class="surface">
+      <span class="guide-art" data-art="identity" aria-hidden="true"></span>
+      <h2>Check a link</h2>
+      <ol class="objectives">
+        <li>Copy the address without opening it. Paste it into the scanner.</li>
+        <li>Turn off “Save in this browser” for private links. Choose <strong>Scan link</strong>.</li>
+        <li>Read the score and the clues below it. A low score can still miss a scam.</li>
+      </ol>
+      <a class="secondary" href="#scanner">Open scanner</a>
+    </section>
+    <section class="surface">
+      <span class="guide-art" data-art="parcel" aria-hidden="true"></span>
+      <h2>Practise with 5 links</h2>
+      <ol class="objectives">
+        <li>Check the address against the service on the card. Use <strong>Read aloud</strong> if available.</li>
+        <li>Swipe left for <strong>Unsafe</strong> or right for <strong>Safe</strong>. You can also tap a button.</li>
+        <li>If you mark an imitation as Safe, look for the highlighted clue and the official address.</li>
+      </ol>
+      <a class="secondary" href="#arena">Open Training arena</a>
+    </section>
+  </div>
+  <section class="surface">
+    <h2>How the scanner works</h2>
+    <p>LinkLens checks the text of the web address on your device. It never opens the link. A machine learning model uses ten features of the address to calculate a risk score. You can see what raised or lowered it.</p>
+    <p>The score cannot tell you who sent a message or what a page contains. If you’re unsure, open the official app or type a trusted address yourself.</p>
+    <p>For a list of links, use <strong>Batch scan</strong>. Paste up to 50 addresses or import a text file. Choose <strong>Inspect</strong> to see the details of one result. Download saved results from the <a href="#history">Scan log</a>.</p>
+    <a class="text-link" href="#research">See the research and limitations →</a>
+  </section>
+  <section class="surface">
+    <h2>About the project</h2>
+    <p>Explainable Phishing URL Detection Using Lightweight Machine Learning</p>
+    <div class="team">
+      <div class="person"><span class="avatar" aria-hidden="true">RM</span><div><strong>Rahul Mahaseth</strong><span>Team member</span></div></div>
+      <div class="person"><span class="avatar blue" aria-hidden="true">SM</span><div><strong>Shekhar Mandal</strong><span>Team member</span></div></div>
+      <div class="person"><div><strong>Prof. Renuka Devi K</strong><span>Project guide</span></div></div>
+    </div>
+    <p class="footnote">Team 02 · Semester 5 · Section C · Department of Machine Learning · B.M.S. College of Engineering</p>
+  </section>
+</section>
+</main>
+<footer class="footer"><strong>LinkLens</strong><span>Research prototype · B.M.S. College of Engineering</span></footer>
+</div>
+<div id="toast" role="status" class="toast" hidden></div>
+<script type="module" src="./app.js?v=7"></script>
+</body>
+</html>

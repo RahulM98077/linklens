@@ -7,16 +7,25 @@ assert.equal(CARDS.length, 30);
 assert.equal(new Set(CARDS.map(c => c.id)).size, CARDS.length);
 assert.equal(new Set(CARDS.map(c => c.url)).size, CARDS.length);
 assert.equal(CARDS.filter(c => c.risky).length, 15);
+const homepages = new Set([
+  'www.amazon.in', 'www.flipkart.com', 'sbi.bank.in', 'www.indiapost.gov.in',
+  'www.uidai.gov.in', 'www.irctc.co.in', 'licindia.in', 'www.airtel.in',
+  'www.jio.com', 'www.phonepe.com', 'www.hdfc.bank.in', 'www.digilocker.gov.in',
+  'indianrailways.gov.in', 'www.bhimupi.org.in', 'onlinesbi.sbi.bank.in'
+]);
+assert.deepEqual(new Set(CARDS.filter(c => !c.risky).map(c => c.known)), homepages);
 for (const card of CARDS) {
   const link = new URL(card.url);
   assert.equal(link.protocol, 'https:');
-  assert.ok(link.hostname.endsWith('.test'));
-  assert.equal(card.known, card.site.toLowerCase().replaceAll(' ', '') + '.test');
+  assert.ok(homepages.has(card.known));
+  assert.doesNotMatch(card.url, /\.test\b/);
+  if (!card.risky) assert.equal(card.url, 'https://' + card.known);
+  else assert.match(link.hostname, /^(?:(?:[a-z0-9-]+\.)*example\.(?:net|org|com)|192\.0\.2\.17|198\.51\.100\.8)$/);
   assert.equal(card.risky, link.hostname !== card.known);
   assert.match(avatar(card.type), /^<svg /);
   if (card.risky) {
     assert.ok(card.why && card.clue && link.hostname.includes(card.clue));
-    assert.ok(CARDS.some(c => !c.risky && c.known === card.known));
+    assert.ok(CARDS.some(c => !c.risky && c.known === card.known && c.site === card.site));
   }
   assert.equal(needsExplanation(card, undefined), false);
   for (const choice of ['risk', 'expected']) {
@@ -31,7 +40,8 @@ for (const firstVisit of [true, false]) {
     const sets = makeSets(CARDS, firstVisit, random);
     assert.equal(sets.length, 6);
     assert.equal(new Set(sets.flat()).size, CARDS.length, 'no repeats across six sets');
-    if (firstVisit) assert.deepEqual(sets[0].slice(0, 2), CARDS.slice(0, 2));
+    if (firstVisit) assert.deepEqual(sets[0].slice(0, 3), CARDS.slice(0, 3));
+    assert.equal(new Set(sets.slice(0, 3).flat().map(c => c.site)).size, 15);
     for (const set of sets) {
       assert.equal(set.length, 5);
       assert.ok([2,3].includes(set.filter(c => c.risky).length));

@@ -1,39 +1,10 @@
-/* Practice is a separate, light reading view. Keep the scanner's theme intact. */
-#arena-text { display:none }
-body.practising {
-  color-scheme: light;
-  --deep:#123a35;
-  --leaf:#086858;
-  --soft:#48655f;
-  --key:#0b66b1;
-  background:#f5f8f4;
-  color:var(--deep);
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
-}
-.practising .topbar, .practising .session-hud, .practising .brand small,
-.practising .nav-tag, .practising .footer { display:none }
-.practising .site-header {
-  max-width:none; padding:14px max(4vw,calc((100vw - 1320px)/2)); gap:22px;
-  background:white; border-bottom:1px solid #dce5df;
-}
-.practising .brand {font:750 26px/1.15 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;letter-spacing:-1px;gap:7px}
-.practising .brand-icon {color:var(--leaf); width:36px}
-.practising .nav-item {color:#49645f; font-size:16px; font-weight:550; border-radius:10px; padding:10px 15px}
-.practising .nav-item.active {color:#085f50; background:#e0f2e9;font-weight:700}
-.practising .nav-item:hover, .practising #arena-text:hover {background:#edf5f0}
-.practising .count {color:var(--soft); font:inherit}
-.practising :is(button,a,summary):focus-visible {outline:3px solid var(--key);outline-offset:3px}
-.practising #arena-text, #arena button {
-  display:inline-flex; gap:8px; justify-content:center;align-items:center;min-height:46px;
-  background:none; padding:8px; color:var(--leaf); font-weight:650; border:0; line-height:1.25;
-}
-.practising #arena-text {
-  font-size:16px; border:1px solid #a8bfb7; border-radius:12px; padding:8px 15px; white-space:nowrap;
-}
-#arena-text span:first-child {font-size:21px;letter-spacing:-.8px}
-#arena-text[aria-pressed=true] {background:#d9f1e7;border-color:#3c8676}
-.practising main {padding:clamp(24px,4.2vh,58px) 24px 35px;max-width:750px;margin:0 auto}
+/* Training arena cards, gestures and feedback. */
+.practising main {max-width:750px}
 .practising .workspace {min-height:0;overflow:clip}
+#arena button {
+  display:inline-flex;gap:8px;justify-content:center;align-items:center;min-height:46px;
+  background:none;padding:8px;color:var(--leaf);font-weight:650;border:0;line-height:1.25;
+}
 #arena {
   --base:1.125rem;
   --choice:1.375rem;
@@ -44,7 +15,6 @@ body.practising {
 #arena .practice-icon {width:1.23em;height:1.23em;flex:none}
 #arena [tabindex="-1"]:focus {outline:none}
 .practice-heading {text-align:center}
-#arena h1 {font:750 clamp(32px,3.55vw,48px)/1.14 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;letter-spacing:-1.9px;margin:0}
 #arena-instructions {color:var(--soft);margin:8px 0 0;font-size:calc(var(--base) + 1px)}
 #arena-content {margin:clamp(14px,2.4vh,30px) auto 0}
 .round-line {display:flex;align-items:center;gap:22px;margin:0 2px 10px}
@@ -111,7 +81,6 @@ body.practising {
 #arena .practice-secondary:hover {background:#e8f6ef}
 #arena #arena-next {width:100%;margin-top:12px}
 #arena-feedback .listen {background:white}
-#arena-more {display:none}
 #arena-help {border:0;border-radius:22px;padding:28px;max-width:min(92vw,540px);background:#fff;color:var(--deep);line-height:1.45}
 #arena-help::backdrop {background:#062d29aa}
 #arena-help ul {margin:14px 0;padding-left:24px}
@@ -122,35 +91,9 @@ body.practising {
 .result-mark {display:grid;place-items:center;border-radius:50%;width:76px;height:76px;margin:0 auto 16px;background:#ddf5e9;color:var(--leaf);font-size:36px}
 .practice-actions {display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin:0 auto 25px}
 .scanner-return {display:inline-block;margin:18px 0 0;color:var(--leaf)}
-@media(max-width:1050px){
- .practising .site-header{padding:12px 22px;gap:12px}
- .practising .nav-item{padding:10px;font-size:15px}
- .practising #arena-text{font-size:15px;padding:8px 12px}
-}
-@media(max-width:865px){
- .practising .site-header{padding:10px 20px 0;flex-wrap:wrap;gap:7px 0}
- .practising #arena-text{margin-left:auto}
- .practising .site-header nav{order:2;flex:0 0 100%;justify-content:flex-start;gap:3px;overflow:auto;padding:2px 0 7px;margin:0;scrollbar-width:none}
- .practising .site-header .nav-item{font-size:15px;padding:10px 13px}
-}
 @media(max-width:610px){
- .practising .site-header {padding:8px 16px 0;gap:3px 0}
- .practising .brand {font-size:23px;gap:5px}
- .practising .brand-icon {width:30px;height:35px}
- .practising .site-header nav {padding:4px 0 7px;gap:2px;flex-basis:100%;justify-content:space-between;flex-wrap:wrap;overflow:visible}
- .practising #arena-more {display:flex;align-items:center;min-height:44px;justify-content:center;gap:4px;color:#355952;border:0;border-radius:10px;font-size:15px;font-weight:550;background:transparent;padding:8px}
- .practising #arena-more[aria-expanded=true] svg {transform:rotate(180deg)}
- .practising #arena-more[aria-expanded=true] {background:#e6f1ed}
- .practising .site-header nav:not(.show-all) #arena-more ~ a {display:none}
- .practising .site-header nav.show-all::after {content:'';order:1;flex:0 0 100%}
- .practising .site-header nav.show-all #arena-more ~ a {order:2}
- .practising .site-header .nav-item {min-height:44px;line-height:1.3}
- .practising .site-header .nav-item {font-size:15px;padding:9px 11px}
- .practising #arena-text {font-size:15px;min-height:44px;padding:7px 10px;gap:6px}
- .practising main {padding:21px 16px 30px}
  #arena{--base:1.0625rem;--choice:1.125rem;--small:.965rem}
  #arena.larger{--base:1.3rem;--choice:1.32rem;--small:1.1rem}
- #arena h1 {font-size:clamp(25px,6.9vw,34px);letter-spacing:-1px}
  #arena-instructions {margin-top:6px;font-size:var(--base);line-height:1.38}
  #arena-content {margin-top:8px}
  .round-line {gap:12px;margin:0 0 6px;font-size:var(--small)}
@@ -173,9 +116,6 @@ body.practising {
  .practice-actions button {width:100%}
 }
 @media(max-width:370px){
- .practising main {padding:16px 12px 25px}
- .practising .site-header {padding-inline:12px}
- .practising .site-header .nav-item {padding-inline:7px}
  #arena [data-choice] {font-size:1.18rem}
  #arena.larger [data-choice] {font-size:1.26rem}
  #arena .listen {padding-inline:8px}
@@ -187,9 +127,6 @@ body.practising {
  #arena.larger .segments {display:none}
 }
 @media(max-height:810px) and (min-width:866px){
- .practising .site-header{padding-block:9px}
- .practising main{padding-top:22px}
- #arena h1{font-size:39px}
  #arena-content{margin-top:10px}
  .safe-note{margin:21px 0 0}
 }
@@ -202,7 +139,6 @@ body.practising {
 }
 
 /* The address is plain text. Keep it legible at any size, without truncation. */
-.practising .skip:not(:focus) {clip-path:inset(50%)}
 .link-face {
   position:relative;isolation:isolate;overflow:hidden;border-radius:inherit;
   text-align:center;padding:28px 22px 24px;

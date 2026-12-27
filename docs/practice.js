@@ -10,19 +10,31 @@ function shuffle(cards, random) {
 }
 
 export function makeSets(cards, firstVisit = false, random = Math.random) {
-  const intro = firstVisit ? cards.slice(0, 2) : [];
-  const pool = cards.slice(intro.length);
-  const risky = shuffle(pool.filter(card => card.risky), random);
-  const expected = shuffle(pool.filter(card => !card.risky), random);
-  let extraRisk = random() < 0.5;
-  const sets = [];
-  while (risky.length || expected.length) {
-    const leading = sets.length ? [] : intro;
-    const count = (extraRisk ? 3 : 2) - leading.length / 2;
-    const rest = [...risky.splice(0, count), ...expected.splice(0, 5 - count - leading.length)];
-    sets.push([...leading, ...shuffle(rest, random)]);
-    extraRisk = !extraRisk;
+  // Deal each service once before showing its counterpart. This keeps both
+  // versions of the same website out of a single five-link round.
+  const pairs = new Map();
+  for (const card of cards) {
+    if (!pairs.has(card.site)) pairs.set(card.site, {});
+    pairs.get(card.site)[card.risky ? 'unsafe' : 'safe'] = card;
   }
+  const sites = [...pairs.values()];
+  const first = firstVisit ? sites.splice(0, 3) : [];
+  const order = [...first, ...shuffle(sites, random)];
+  const sets = [], later = [];
+  for (let i = 0; i < order.length; i += 5) {
+    const group = order.slice(i, i + 5);
+    const round = [], reverse = [];
+    const intro = firstVisit && i === 0;
+    const risks = intro ? [true, false, true, false, random() < 0.5]
+      : shuffle([true, true, false, false, random() < 0.5], random);
+    group.forEach(({safe, unsafe}, j) => {
+      round.push(risks[j] ? unsafe : safe);
+      reverse.push(risks[j] ? safe : unsafe);
+    });
+    sets.push(round);
+    later.push(shuffle(reverse, random));
+  }
+  sets.push(...later);
   return sets;
 }
 

@@ -1,10 +1,10 @@
 {
   "name": "linklens-mini-project",
-  "version": "1.4.0",
+  "version": "1.5.0",
   "private": true,
   "type": "module",
   "scripts": {
-    "test": "node tests/model.test.mjs && node tests/arena.test.mjs"
+    "test": "node tests/model.test.mjs && node tests/arena.test.mjs && node tests/examples.test.mjs"
   },
   "description": "Browser-local phishing URL analysis and accessible link safety practice."
 }
