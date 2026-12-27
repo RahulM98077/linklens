@@ -130,7 +130,7 @@ body.practising {
   border:1px solid #b6d2c6;scroll-margin:16px;
 }
 #arena-feedback[data-correct=true] {background:#e2f5eb}
-#arena-feedback[data-correct=false]{background:#ffefd7;border-color:#e3c08d;color:#4d341f}
+#arena-feedback[data-correct=false] {background:#fff;border-color:#c2d5ca;box-shadow:0 5px 20px #153a300a}
 #arena-feedback h2,#arena-result h2,#arena-help h2 {font-size:calc(var(--base) + 6px);margin:0 0 9px}
 #arena-feedback h2 {display:flex;align-items:center;gap:10px}
 #arena-feedback p {margin:6px 0}
@@ -269,4 +269,83 @@ body.practising {
 @media(forced-colors:active){
  #arena button,.chat-bubble,.segments i{border:2px solid ButtonText}
  .segments .filled{background:Highlight}
+}
+
+/* On mistakes, put the actual message and what to compare next to each other. */
+.lesson-top, .evidence-sender, .lesson-action, .lesson-caption {
+  display:flex;align-items:center;gap:10px;
+}
+.lesson-top {justify-content:space-between;flex-wrap:wrap}
+#arena-feedback .lesson-top h2 {margin:0}
+#arena-feedback .lesson-top h2 svg {color:#996006}
+#arena-feedback .chose {margin:3px 0 0;color:var(--soft)}
+#arena-feedback .lesson-method, #lesson-question {
+  font-size:calc(var(--base) + 2px);line-height:1.35;margin:18px 0 11px;
+  letter-spacing:-.25px;
+}
+#practice-card.evidence {
+  border:1px solid #ceded6;border-radius:16px;background:#f5f8f5;
+  box-shadow:none;padding:14px 18px;
+}
+.evidence-sender .portrait {height:36px;width:36px}
+#arena .evidence .practice-address {font-size:var(--base)}
+#arena-feedback .lesson-context {
+  border-top:1px solid #d5e0d9;margin:12px 0 0;padding-top:10px;
+}
+.lesson-context strong {display:block;font-size:var(--small);color:var(--soft)}
+#arena mark {
+  color:#482f08;background:#ffe39a;font-weight:700;
+  border-radius:3px;box-shadow:inset 0 -2px #bb7a17;
+  -webkit-box-decoration-break:clone;box-decoration-break:clone;
+}
+#arena-feedback .lesson-why {margin:15px 0 10px}
+#arena-feedback .lesson-action {
+  background:#e5f4ec;border-radius:12px;padding:12px 15px;
+  align-items:flex-start;color:#104c3e;margin:0;
+}
+.lesson-action svg {margin-top:2px}
+#lesson-check {
+  border-top:1px solid #d4e0da;margin-top:20px;padding-top:17px;scroll-margin:16px;
+}
+.lesson-caption {font-size:var(--small);font-weight:700;color:var(--leaf);flex-wrap:wrap;gap:4px 12px}
+.lesson-caption {justify-content:space-between}
+.lesson-caption small {color:var(--soft);font-size:inherit;font-weight:500;margin-left:5px}
+#arena #lesson-read {padding:6px 10px;min-height:44px;max-width:100%;font-size:var(--small)}
+.practising .skip:not(:focus) {clip-path:inset(50%)}
+#lesson-question {margin:6px 0 12px}
+.lesson-options {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#arena [data-lesson-choice] {
+  padding:12px 14px;justify-content:flex-start;text-align:left;
+  color:var(--deep);background:#fff; border:1.5px solid #82a69a;
+  min-height:62px;border-radius:14px;line-height:1.35;gap:12px;
+  font-size:var(--base);font-weight:600;opacity:1;
+}
+#arena [data-lesson-choice]:hover:enabled {border-color:var(--leaf);background:#eff9f4}
+.lesson-letter {
+  display:grid;place-items:center;flex:none;height:1.85em;width:1.85em;
+  font-size:var(--small);background:#e5f2eb;color:var(--leaf);border-radius:50%;
+}
+#arena [data-lesson-choice][data-picked=true] {background:#e4f6ec;border-color:#137054}
+#arena [data-lesson-choice][data-picked=false] {background:#fbf4e5;border-color:#ba7b1e}
+[data-picked=true] .lesson-letter {background:#11644e;color:white}
+[data-picked=false] .lesson-letter {background:#8e5211;color:white}
+#lesson-result {padding:13px 15px;margin-top:12px;border-radius:12px;scroll-margin:18px}
+#lesson-result[data-correct=true] {background:#def4e7;color:#154b39}
+#lesson-result[data-correct=false] {background:#fff1d3;color:#613608}
+#lesson-result strong {display:block;margin-bottom:3px}
+#arena [data-lesson-choice] > span:last-child {min-width:0;overflow-wrap:anywhere}
+@media(max-width:610px) {
+  .lesson-options {grid-template-columns:1fr;gap:9px}
+  #arena [data-lesson-choice] {min-height:56px; padding:10px 12px;gap:9px}
+  #arena-feedback[data-correct=false] {padding:16px 14px}
+  #practice-card.evidence {padding:12px 13px}
+  #arena-feedback .lesson-top h2 {gap:6px}
+  #arena-feedback .lesson-action {padding:12px}
+  #arena-feedback .lesson-method {margin-top:14px}
+  .lesson-top {gap:8px}
+  .lesson-top .listen {flex:1 1 auto}
+  .lesson-context strong {margin-bottom:3px}
+}
+@media(forced-colors:active) {
+  #arena mark {color:HighlightText;background:Highlight;text-decoration:underline}
 }

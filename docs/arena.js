@@ -1,3 +1,5 @@
+import { CLUES, splitClue } from './lesson-clues.js';
+import { CHECKS } from './lesson-questions.js';
 import { CARDS } from './practice-deck.js';
 import { avatar } from './practice-art.js';
 import { makeSets, begin, answer, advance, missed, swipeDirection } from './practice.js';
@@ -33,8 +35,8 @@ const labels = {risk:'Looks risky', expected:'Looks genuine'};
 const esc = s => s.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
 const canSpeak = 'speechSynthesis' in window && 'SpeechSynthesisUtterance' in window;
 
-function listenButton() {
-  return canSpeak ? `<button class="listen" id="arena-read" type="button" aria-pressed="false">${icon('audio')}Read aloud</button>` : '';
+function listenButton(id = 'arena-read', label = 'Read aloud') {
+  return canSpeak ? `<button class="listen" id="${id}" data-label="${label}" type="button" aria-pressed="false">${icon('audio')}${label}</button>` : '';
 }
 
 function bindSwipe(card, choose) {
@@ -102,15 +104,92 @@ function choices(card) {
   <p class="safe-note">${icon('shield')} Practice links are fictional and never open.</p>`;
 }
 
+function markedField(card, field) {
+  const [before, clue, after] = splitClue(card, field);
+  const html = clue ? `${esc(before)}<mark>${esc(clue)}</mark>${esc(after)}` : esc(before);
+  // Break long sample addresses at the path instead of splitting a word.
+  return field === 'url' ? html.replace(/\/(?!mark>)/, '/<wbr>') : html;
+}
+
+function lessonView(card, choice) {
+  const check = CHECKS[card.id];
+  const options = Math.random() < 0.5 ? ['right', 'wrong'] : ['wrong', 'right'];
+  return `<div class="lesson-top">
+      <div>
+        <h2 id="verdict" tabindex="-1">${icon('idea')}${card.risky ? 'This looks risky.' : 'This looks genuine.'}</h2>
+        <p class="chose">You chose “${labels[choice]}”.</p>
+      </div>
+      ${listenButton()}
+    </div>
+    <h3 class="lesson-method">${esc(CLUES[card.id].method)}</h3>
+    <article class="answered evidence" id="practice-card" aria-labelledby="practice-sender">
+      <div class="evidence-sender">
+        <span class="portrait">${avatar(card.type)}</span>
+        <strong id="practice-sender">${markedField(card, 'sender')}</strong>
+      </div>
+      <p>${markedField(card, 'message')}</p>
+      <div class="practice-address">${icon('link')}<bdi id="practice-url" dir="ltr">${markedField(card, 'url')}</bdi></div>
+      <p class="lesson-context"><strong>Your situation</strong> ${markedField(card, 'context')}</p>
+    </article>
+    <p class="lesson-why">${esc(card.why)}</p>
+    <p class="lesson-action">${icon('shield')}<span>${esc(card.action)}</span></p>
+    <section id="lesson-check" aria-labelledby="lesson-question">
+      <div class="lesson-caption"><span>Try another example <small>Optional</small></span>
+        ${listenButton('lesson-read', 'Read question')}
+      </div>
+      <h3 id="lesson-question">${esc(check.question)}</h3>
+      <div class="lesson-options" role="group" aria-labelledby="lesson-question">
+        ${options.map((key, idx) => `<button type="button" data-lesson-choice="${key}">
+          <span class="lesson-letter" aria-hidden="true">${idx === 0 ? 'A' : 'B'}</span>
+          <span>${esc(check[key])}</span>
+        </button>`).join('')}
+      </div>
+      <div id="lesson-result" tabindex="-1" role="status" aria-live="polite" aria-atomic="true" hidden></div>
+    </section>`;
+}
+
+// Practice on a second example never changes the learner's original answer.
+function bindLesson(card, stopSpeech) {
+  const check = CHECKS[card.id];
+  const controls = document.querySelectorAll('[data-lesson-choice]');
+  const result = document.querySelector('#lesson-result');
+  controls.forEach(button => {
+    button.onclick = () => {
+      if (result.dataset.correct === 'true') return;
+      stopSpeech();
+      const correct = button.dataset.lessonChoice === 'right';
+      result.dataset.correct = String(correct);
+      result.hidden = false;
+      result.innerHTML = `<strong>${correct ? 'You spotted the clue.' : 'Try the other answer.'}</strong> ${esc(check.tip)}`;
+      const listen = document.querySelector('#lesson-read');
+      if (listen) {
+        listen.dataset.label = 'Read tip';
+        listen.innerHTML = icon('audio') + 'Read tip';
+      }
+      button.dataset.picked = String(correct);
+      button.querySelector('.lesson-letter').innerHTML = icon(correct ? 'check' : 'cross');
+      for (const control of controls) control.disabled = correct || control === button;
+      if (correct) result.focus({preventScroll:true});
+      else document.querySelector('[data-lesson-choice="right"]').focus({preventScroll:true});
+      const panel = document.querySelector('#lesson-check');
+      if (panel.getBoundingClientRect().height < innerHeight - 36) {
+        panel.scrollIntoView({block:'nearest', behavior:'instant'});
+      } else result.scrollIntoView({block:'nearest', behavior:'instant'});
+    };
+  });
+}
+
 function feedback(card, response, last) {
   const title = card.risky ? 'This looks risky.' : 'This looks genuine.';
-  return `<section id="arena-feedback" data-correct="${response.correct}" aria-labelledby="verdict">
-    <h2 id="verdict" tabindex="-1">${icon(response.correct ? 'check' : 'idea')}${response.correct ? 'That’s right. ' : ''}${title}</h2>
-    ${response.correct ? '' : `<p class="chose">You chose “${labels[response.choice]}”.</p>`}
+  const correctView = `<h2 id="verdict" tabindex="-1">${icon('check')}That’s right. ${title}</h2>
     <p><strong>${esc(card.clue)}.</strong> ${esc(card.why)}</p>
-    <p class="next-step"><strong>What to do</strong> <span>${esc(card.action)}</span></p>
-    <div class="feedback-controls">${listenButton()}
-    <button class="practice-primary" id="arena-next">${last ? 'See my results' : 'Next message'}${icon('right')}</button></div>
+    <p class="next-step"><strong>What to do</strong> <span>${esc(card.action)}</span></p>`;
+  return `<section id="arena-feedback" data-correct="${response.correct}" aria-labelledby="verdict">
+    ${response.correct ? correctView : lessonView(card, response.choice)}
+    <div class="feedback-controls">
+      ${response.correct ? listenButton() : ''}
+      <button class="practice-primary" id="arena-next">${last ? 'See my results' : 'Next message'}${icon('right')}</button>
+    </div>
   </section>`;
 }
 
@@ -128,7 +207,8 @@ function resultView(state) {
     <h3>What to remember</h3>
     ${state.cards.map((card, i) => `<details class="review">
       <summary><span class="portrait">${avatar(card.type)}</span><span>${esc(card.sender)}<small>${card.risky ? 'Looks risky' : 'Looks genuine'} · ${state.answers[i].correct ? 'Correct' : 'Review'}</small></span></summary>
-      <p>${esc(card.context)}</p><p class="quoted">${esc(card.message)} <bdi>${esc(card.url)}</bdi></p>
+      <p><strong>${esc(CLUES[card.id].method)}</strong></p>
+      <p>${markedField(card, 'context')}</p><p class="quoted">${markedField(card, 'message')} <bdi>${markedField(card, 'url')}</bdi></p>
       <p><strong>You chose “${labels[state.answers[i].choice]}”.</strong> ${esc(card.why)}</p><p>${esc(card.action)}</p>
     </details>`).join('')}
     <a class="scanner-return" href="#scanner">Back to the scanner</a>
@@ -163,18 +243,32 @@ export function initArena() {
     speaking = null;
     clearTimeout(speechTimer);
     if (old) window.speechSynthesis.cancel();
-    const button = $('#arena-read');
-    if (button) {
-      button.innerHTML = icon('audio') + 'Read aloud';
+    content.querySelectorAll('.listen[aria-pressed="true"]').forEach(button => {
+      button.innerHTML = icon('audio') + button.dataset.label;
       button.setAttribute('aria-pressed', 'false');
-    }
+    });
     speechStatus.textContent = '';
   }
 
-  function speak(card, response) {
-    if (speaking) return stopSpeech();
+  function speak(card, response, button) {
+    const stopping = button.getAttribute('aria-pressed') === 'true';
+    stopSpeech();
+    if (stopping) return;
     const text = response ? [] : [card.sender, card.message, 'Link', card.url, 'Your situation', card.context];
-    if (response) text.push($('#arena-feedback h2').textContent, card.clue, card.why, 'What to do', card.action);
+    if (button.id === 'lesson-read') {
+      const check = CHECKS[card.id];
+      const result = $('#lesson-result');
+      if (!result.hidden) text.push(result.textContent);
+      else {
+        text.push(check.question);
+        content.querySelectorAll('[data-lesson-choice]').forEach((option, i) => {
+          text.push(i === 0 ? 'Option A' : 'Option B', check[option.dataset.lessonChoice]);
+        });
+      }
+    } else if (response && !response.correct) {
+      text.push($('#verdict').textContent, CLUES[card.id].method, 'From', card.sender, card.message,
+        'Link', card.url, 'Your situation', card.context, card.why, 'What to do', card.action);
+    } else if (response) text.push($('#arena-feedback h2').textContent, card.clue, card.why, 'What to do', card.action);
     else {
       if (!$('#hint-text').hidden) text.push(hints[card.type]);
       text.push('Left for looks risky. Right for looks genuine.');
@@ -190,11 +284,10 @@ export function initArena() {
       if (speaking !== utterance) return;
       stopSpeech();
       speechStatus.textContent = 'Read aloud is unavailable on this device. You can use Larger text instead.';
-      $('#arena-read').parentElement.after(speechStatus);
+      button.parentElement.after(speechStatus);
       speechStatus.scrollIntoView({block:'nearest', behavior:'instant'});
     }
     speaking = utterance;
-    const button = $('#arena-read');
     button.innerHTML = icon('stop') + 'Stop';
     button.setAttribute('aria-pressed', 'true');
     utterance.onstart = () => { if (speaking === utterance) clearTimeout(speechTimer); };
@@ -227,7 +320,9 @@ export function initArena() {
     root.append(speechStatus);
     const {index, cards, complete, answers} = state;
     const response = answers[index];
-    $('#arena-title').textContent = complete ? 'Practice complete' : 'Would you trust this link?';
+    const teaching = response && !response.correct;
+    $('#arena-title').textContent = complete ? 'Practice complete'
+      : teaching ? 'How to spot the clues' : 'Would you trust this link?';
     $('#arena-instructions').textContent = state.retry ? 'Take another look at the messages you missed.' : 'Swipe the message or tap a button to decide.';
     $('#arena-instructions').hidden = complete || !!response;
     if (complete) {
@@ -249,10 +344,13 @@ export function initArena() {
         <div class="segments" aria-hidden="true">${cards.map((_, i) => `<i class="${i <= index ? 'filled' : ''}"></i>`).join('')}</div>
         <button id="arena-how">${icon('help')}How to play</button>
       </div>
-      <div class="stack ${response ? 'flat' : ''}">${cardView(card, response)}</div>
+      ${teaching ? '' : `<div class="stack ${response ? 'flat' : ''}">${cardView(card, response)}</div>`}
       ${response ? feedback(card, response, index === cards.length - 1) : choices(card)}`;
       $('#arena-how').onclick = () => { stopSpeech(); help.showModal(); };
-      if ($('#arena-read')) $('#arena-read').onclick = () => speak(card, response);
+      content.querySelectorAll('.listen').forEach(button => {
+        button.onclick = () => speak(card, response, button);
+      });
+      if (teaching) bindLesson(card, stopSpeech);
       if (response) {
         $('#arena-next').onclick = () => { state = advance(state); render(true); };
       } else {
@@ -273,7 +371,12 @@ export function initArena() {
     if (!focus) return;
     const target = $(complete ? '#result-heading' : response ? '#verdict' : '#practice-progress');
     target.focus({preventScroll:true});
-    if (response) {
+    if (teaching) {
+      const lesson = $('#arena-feedback');
+      if (lesson.getBoundingClientRect().bottom > innerHeight - 10 || lesson.getBoundingClientRect().top < 0) {
+        lesson.scrollIntoView({block:'start', behavior:'instant'});
+      } else window.scrollTo({top:0, behavior:'instant'});
+    } else if (response) {
       const rect = $('#arena-feedback').getBoundingClientRect();
       if (rect.bottom > innerHeight - 12 || rect.top < 0) {
         $('#arena-feedback').scrollIntoView({block: rect.height > innerHeight - 30 ? 'start' : 'nearest', behavior:'instant'});

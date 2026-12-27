@@ -40,7 +40,7 @@ function showPractice(active) {
   setPracticeMenu(false);
   if (!active) return;
   window.scrollTo({top: 0, behavior: 'instant'});
-  practice ??= import('./arena.js?v=4').then(module => module.initArena()).catch(() => {
+  practice ??= import('./arena.js?v=5').then(module => module.initArena()).catch(() => {
     practice = null;
     const content = $('#arena-content');
     content.textContent = 'Practice could not load. Refresh the page to try again.';

@@ -82,7 +82,13 @@ pairs a fictional text with a situation the reader can check. Learners can
 swipe left for “Looks risky” and right for “Looks genuine”, use the matching
 buttons, or press the left and right arrow keys. No timer runs. A hint is
 available before each decision. Afterward, the card explains the clue and
-suggests a practical next step. The summary lets learners review the examples,
+suggests a practical next step.
+
+A missed answer highlights the exact clues in the original text and the
+learner’s situation. A short follow-up uses a similar example to practise
+the same check. Its two options appear in random order. The learner can
+retry or skip it without changing the five-message score. The lesson,
+follow-up question and tip have separate read-aloud controls. The summary lets learners review the examples,
 repeat only missed messages, or try another set.
 
 - The 30 cards in `docs/practice-deck.js` are fictional and use inert `.test`
@@ -95,6 +101,9 @@ repeat only missed messages, or try another set.
   when storage is available. Answers stay in memory. No age or account is
   requested. Read aloud uses the browser’s speech service and prefers a local
   English voice when available. It reads only practice content.
+- The excerpts in `docs/lesson-clues.js` and follow-up questions in
+  `docs/lesson-questions.js` match the 30 card IDs. These clues are specific
+  to the examples and never change the scanner’s classification.
 - The practice logic lives in `docs/practice.js`. Run `npm test` to check the
   card set, grading, retries, repeat-answer protection and swipe thresholds,
   alongside the existing scanner tests.
